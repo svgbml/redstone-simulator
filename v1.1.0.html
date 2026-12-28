@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://raw.githubusercontent.com/svgbml/redstone-simulator/program/; form-action 'none'; base-uri 'none'">
+<title>Redstone Simulator</title>
+<link rel="icon" href="data:,">
+<style>
+/* The grey, bevelled panels of a game inventory around a pale floor to build on. */
+@font-face { font-family: Pixelify; font-weight: 400; src: url(data:font/woff2;base64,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) format('woff2'); }
+@font-face { font-family: Pixelify; font-weight: 600; src: url(data:font/woff2;base64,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) format('woff2'); }
+:root {
+  color-scheme: light;
+  --wall: #55585f; --onwall: #fff; --panel: #c9c9c6; --hi: #f6f6f3; --lo: #6f7075; --slot: #a3a4a5; --ink: #232428; --dim: #44464c;
+  --button: #dcdcd9; --act: #a51c10; --onact: #fff; --lamp: #ffcf5c; --floor: #dfe0da; --line: #c3c5be; --well: #22242a; --field: #fff;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --wall: #17181c; --onwall: #f0f0ee; --panel: #3b3d44; --hi: #60636c; --lo: #1b1c20; --slot: #2a2b31; --ink: #f0f0ee; --dim: #c0c2c8;
+  --button: #4c4f58; --act: #c22c1d; --onact: #fff; --floor: #6d7078; --line: #5f626a; --field: #22242a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --wall: #17181c; --onwall: #f0f0ee; --panel: #3b3d44; --hi: #60636c; --lo: #1b1c20; --slot: #2a2b31; --ink: #f0f0ee; --dim: #c0c2c8;
+    --button: #4c4f58; --act: #c22c1d; --onact: #fff; --floor: #6d7078; --line: #5f626a; --field: #22242a;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; gap: 8px; padding: 8px; background: var(--wall); color: var(--ink); font: 15px/1.45 'Segoe UI', system-ui, sans-serif; }
+h1, h2, h3, #item { font-family: Pixelify, 'Segoe UI', sans-serif; font-weight: 600; line-height: 1.15; margin: 0; }
+p, ul { margin: 0; }
+button, select, input[type=text], .btn { font: inherit; color: var(--ink); }
+button, .btn, select { min-height: 32px; padding: 3px 11px; background: var(--button); border: 2px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); border-radius: 0; cursor: pointer; }
+button:active:not(:disabled) { border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+button:disabled { opacity: .5; cursor: default; }
+.act { background: var(--act); color: var(--onact); border-color: #e5776d #5c0d06 #5c0d06 #e5776d; }
+:focus-visible, .file:focus-within { outline: 3px solid var(--lamp); outline-offset: 1px; box-shadow: 0 0 0 1px #000; }
+.panel { background: var(--panel); border: 3px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); }
+.well { position: relative; background: var(--well); border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+.pick { display: flex; align-items: center; gap: 6px; }
+.check { display: flex; align-items: baseline; gap: 7px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--onwall); }
+h1 { font-size: 26px; margin-right: 10px; }
+.gap { flex: 1; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file { display: inline-flex; align-items: center; }
+#update { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 12px; background: var(--lamp); color: #232428; }
+#update p { flex: 1 1 300px; }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) 292px; gap: 8px; }
+#blocks { padding: 8px; display: flex; flex-direction: column; gap: 8px; width: 118px; overflow-y: auto; }
+#slots { display: grid; grid-template-columns: 46px 46px; gap: 4px; }
+.slot { position: relative; width: 46px; height: 42px; min-height: 0; padding: 2px; background: var(--slot); border-color: var(--lo) var(--hi) var(--hi) var(--lo); display: grid; place-items: center; }
+.slot canvas { width: 32px; height: 32px; }
+.slot[aria-checked=true] { border: 3px solid var(--ink); background: var(--lamp); padding: 1px; }
+#item { font-size: 16px; min-height: 2.3em; overflow-wrap: anywhere; }
+#field { position: relative; min-width: 0; min-height: 0; border: 3px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); background: var(--floor); }
+#plan { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+#layers, #zoom { position: absolute; right: 8px; display: flex; align-items: center; padding: 4px; gap: 4px; }
+#layers { top: 8px; }
+#zoom { bottom: 8px; }
+#layers button, #zoom button { min-width: 34px; }
+#layer { min-width: 96px; text-align: center; }
+#status { position: absolute; left: 8px; top: 8px; max-width: calc(100% - 240px); padding: 4px 10px; background: #22242ae8; color: #fff; }
+#status:empty { display: none; }
+#side { padding: 8px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+#iso { display: block; width: 100%; height: 210px; }
+#spin { align-self: end; margin-top: -4px; }
+#info h2 { font-size: 21px; margin-bottom: 3px; }
+#infoText { white-space: pre-line; }
+#edit { display: grid; gap: 8px; margin-top: 10px; }
+#edit label { display: flex; align-items: center; gap: 8px; }
+#edit input[type=text] { flex: 1; min-width: 0; height: 30px; padding: 2px 8px; background: var(--field); border: 2px solid; border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+#edit input[type=range] { flex: 1; min-width: 0; accent-color: var(--act); }
+summary { cursor: pointer; }
+#needed { list-style: none; padding: 6px 0 0; }
+#needed li { display: flex; justify-content: space-between; gap: 10px; }
+
+footer { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 8px; padding: 8px; }
+#clock { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; align-items: center; }
+#play { min-width: 104px; }
+#tick { flex-basis: 100%; font-variant-numeric: tabular-nums; }
+#scope { display: block; width: 100%; height: 138px; }
+
+dialog { width: min(660px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 18px 20px; background: var(--panel); color: var(--ink); border: 3px solid; border-color: var(--hi) var(--lo) var(--lo) var(--hi); }
+dialog::backdrop { background: #0009; }
+dialog h2 { font-size: 26px; margin-bottom: 10px; }
+dialog h3 { font-size: 18px; margin: 16px 0 5px; }
+dialog .pick { margin-top: 14px; }
+dialog ul { padding-left: 20px; display: grid; gap: 4px; }
+dialog form { margin-top: 18px; display: flex; gap: 8px; }
+dialog a { color: inherit; }
+#saveBox > p { margin: 4px 0 14px; }
+.small { font-size: 13px; margin-top: 16px; color: var(--dim); }
+.scroll { overflow: auto; max-height: 52vh; margin-top: 10px; }
+table { border-collapse: collapse; }
+th, td { padding: 4px 14px; border: 1px solid var(--lo); text-align: center; }
+th { background: var(--slot); position: sticky; top: 0; }
+td.on { background: var(--lamp); color: #232428; font-weight: 600; }
+td.in { background: var(--button); }
+td.note { text-align: left; }
+#hint { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: #000a; color: #fff; font: 600 30px Pixelify, sans-serif; pointer-events: none; }
+
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  main { display: flex; flex-direction: column; }
+  #blocks { width: auto; }
+  #slots { display: flex; overflow-x: auto; padding-bottom: 6px; }
+  .slot { flex: 0 0 46px; }
+  #item { min-height: 0; }
+  #field { height: 58vh; }
+  #side { flex-direction: column; }
+  footer { display: flex; flex-direction: column; }
+  h1 { flex-basis: 100%; }
+  .gap { display: none; }
+  #status { top: auto; bottom: 8px; max-width: calc(100% - 170px); }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 data-t="app"></h1>
+  <label class="pick"><span data-t="examples"></span><select id="examples"></select></label>
+  <label class="btn file"><span data-t="open"></span><input type="file" id="files" accept=".json,.schem,.litematic"></label>
+  <button type="button" id="save" data-t="save"></button>
+  <button type="button" id="undo" data-t="undo"></button>
+  <button type="button" id="redo" data-t="redo"></button>
+  <button type="button" id="clear" data-t="clear"></button>
+  <span class="gap"></span>
+  <button type="button" id="help" data-t="help"></button>
+  <button type="button" id="lang"></button>
+</header>
+<div id="update" role="status" hidden>
+  <p id="updateText"></p>
+  <button type="button" id="updateInstall" class="act" data-t="updateInstall"></button>
+  <button type="button" id="updateLater" data-t="updateLater"></button>
+</div>
+<main>
+  <section id="blocks" class="panel">
+    <div id="slots" role="radiogroup"></div>
+    <p id="item"></p>
+    <button type="button" id="turn" data-t="turn"></button>
+  </section>
+  <section id="field">
+    <canvas id="plan" tabindex="0" role="application"></canvas>
+    <div id="layers" class="panel">
+      <button type="button" id="up">+</button>
+      <output id="layer"></output>
+      <button type="button" id="down">&minus;</button>
+    </div>
+    <div id="zoom" class="panel">
+      <button type="button" id="zoomIn">+</button>
+      <button type="button" id="zoomOut">&minus;</button>
+      <button type="button" id="fit" data-t="fit"></button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+  <section id="side" class="panel">
+    <div class="well"><canvas id="iso" role="img"></canvas></div>
+    <button type="button" id="spin" data-t="spin"></button>
+    <div id="info">
+      <h2 id="infoName"></h2>
+      <p id="infoText"></p>
+      <div id="edit" hidden>
+        <label id="levelRow"><span data-t="signal"></span><input type="range" id="level" min="0" max="15"><output id="levelNow"></output></label>
+        <label id="nameRow"><span data-t="name"></span><input type="text" id="name" maxlength="16" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" id="track"><span data-t="track"></span></label>
+      </div>
+    </div>
+    <details><summary data-t="needed"></summary><ul id="needed"></ul></details>
+  </section>
+</main>
+<footer class="panel">
+  <div id="clock">
+    <button type="button" id="play" class="act"></button>
+    <button type="button" id="step" data-t="step"></button>
+    <label class="pick"><span data-t="speed"></span><select id="speed"></select></label>
+    <p id="tick"></p>
+    <button type="button" id="table" data-t="table"></button>
+  </div>
+  <div class="well"><canvas id="scope" role="img"></canvas></div>
+</footer>
+<div id="hint" hidden data-t="release"></div>
+<dialog id="saveBox" aria-labelledby="saveTitle">
+  <h2 id="saveTitle" data-t="saveTitle"></h2>
+  <button type="button" id="saveJson" class="act" data-t="saveJson"></button><p data-t="saveJsonText"></p>
+  <button type="button" id="saveSchem" class="act" data-t="saveSchem"></button><p data-t="saveSchemText"></p>
+  <form method="dialog"><button data-t="close"></button></form>
+</dialog>
+<dialog id="tableBox" aria-labelledby="tableTitle">
+  <h2 id="tableTitle" data-t="table"></h2>
+  <p id="tableText"></p>
+  <div class="scroll"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+  <form method="dialog"><button type="button" id="tableSave" class="act" data-t="tableSave"></button><button data-t="close"></button></form>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="help"></h2>
+  <h3 data-t="controlsTitle"></h3><ul id="controls"></ul>
+  <h3 data-t="limitsTitle"></h3><ul id="limits"></ul>
+  <h3 data-t="sourcesTitle"></h3><p data-t="sourcesText"></p><ul id="sources"></ul>
+  <h3 data-t="networkTitle"></h3><p id="network"></p>
+  <div id="updates">
+    <h3 data-t="updateTitle"></h3>
+    <label class="check"><input type="checkbox" id="updateAuto"><span data-t="updateAuto"></span></label>
+    <div class="row"><button type="button" id="updateCheck" data-t="updateCheck"></button><a id="updatePage" target="_blank" rel="noreferrer" data-t="updatePage"></a></div>
+    <p id="updateState" role="status"></p>
+  </div>
+  <label class="pick"><span data-t="theme"></span><select id="theme"></select></label>
+  <p class="small" data-t="mojang"></p>
+  <form method="dialog"><button class="act" data-t="close"></button></form>
+</dialog>
+<script>
+'use strict';
+// Everything that differs per tool and is needed in more than one place.
+const TOOL = {
+  id: 'redstone-simulator',          // name of the repository; also the prefix for everything stored in the browser
+  version: '1.1.0',      // the release gets the same number, with a v in front
+  file: 'Redstone-Simulator.html',      // the finished program in dist/
+  connect: [],  // addresses the tool gets data from; if empty, the browser blocks all internet once a file is open
+};
+if (typeof module !== 'undefined') module.exports = TOOL;
+</script>
+<script>
+'use strict';
+// Texts of the shared parts. The texts of the tool itself are in text.js; a text there with the same name wins.
+globalThis.KIT_TEXT = {
+  nl: {
+    other: 'English', help: 'Uitleg', close: 'Sluiten', clear: 'Leegmaken', release: 'Laat los om te openen', limitsTitle: 'Waar je op moet letten',
+    theme: 'Weergave', theme_system: 'Zoals het apparaat', theme_light: 'Licht', theme_dark: 'Donker',
+    networkTitle: 'Internet', networkSealed: 'Je bestanden blijven op je eigen computer. Zodra je een bestand opent, blokkeert de browser elke verbinding, tot je op Leegmaken klikt.',
+    networkOther: 'Het programma haalt gegevens op bij: {hosts}.', networkUpdates: 'Het gedownloade programma kijkt hoogstens één keer per dag bij GitHub of er een nieuwe versie is.', versionNow: 'Dit is versie {v}.',
+    feedbackTitle: 'Feedback', feedbackOpen: 'Feedback geven op GitHub', feedbackText: 'Opent een bericht op GitHub met alleen de naam en versie van dit programma, je browser en de taal al ingevuld. Je leest het na en verstuurt het zelf. Daarvoor heb je een GitHub-account nodig, en iedereen kan het bericht lezen.',
+    feedbackWhat: '**Wat gaat er mis, of wat mis je?**', feedbackBefore: '**Wat deed je vlak daarvoor?**', feedbackPublic: '_Iedereen kan dit lezen. Zet er geen zaakgegevens, namen of eigen bestanden in._',
+    feedbackLang: 'Nederlands', feedbackFile: 'geopend als bestand', feedbackWeb: 'geopend op een website',
+    progressOpen: 'Naar mijn voortgang', progressText: 'zet deze totalen op één pagina met die van de andere oefentools. Ze blijven in je browser.',
+    updateNew: 'Versie {v} staat klaar; je gebruikt {now}. Klik op Bijwerken en kies dit programmabestand om het te vervangen.',
+    updateInstall: 'Bijwerken', updateLater: 'Later', updateTitle: 'Updates', updateCheck: 'Zoek nu', updateAuto: 'Elke dag automatisch naar updates zoeken', updatePage: 'Alle versies op GitHub',
+    updateBusy: 'Bezig met zoeken.', updateNone: 'Je hebt de nieuwste versie.', updateFail: 'Zoeken lukte niet. Controleer je internetverbinding of probeer het later opnieuw.',
+    updateSealed: 'Er is een bestand open, dus internet is geblokkeerd. Klik eerst op Leegmaken.',
+    updateSaved: 'Versie {v} staat bij je downloads. Open dat bestand; het oude kun je weggooien.', updateWriteFail: 'Vervangen lukte niet. Download versie {v} via Uitleg, Alle versies op GitHub.',
+    updateDone: 'Bijgewerkt naar versie {v}.', updateElsewhere: 'Versie {v} is opgeslagen, maar dit is nog het oude bestand. Open het nieuwe.',
+  },
+  en: {
+    other: 'Nederlands', help: 'Help', close: 'Close', clear: 'Clear', release: 'Release to open', limitsTitle: 'Keep in mind',
+    theme: 'Appearance', theme_system: 'Same as device', theme_light: 'Light', theme_dark: 'Dark',
+    networkTitle: 'Internet', networkSealed: 'Your files stay on your own computer. As soon as you open a file, the browser blocks every connection, until you click Clear.',
+    networkOther: 'The program gets data from: {hosts}.', networkUpdates: 'The downloaded program asks GitHub at most once a day whether there is a new version.', versionNow: 'This is version {v}.',
+    feedbackTitle: 'Feedback', feedbackOpen: 'Give feedback on GitHub', feedbackText: 'Opens a message on GitHub with only the name and version of this program, your browser and the language filled in. You read it and send it yourself. You need a GitHub account for that, and everyone can read the message.',
+    feedbackWhat: '**What goes wrong, or what is missing?**', feedbackBefore: '**What did you do just before that?**', feedbackPublic: '_Everyone can read this. Do not include case data, names or your own files._',
+    feedbackLang: 'English', feedbackFile: 'opened as a file', feedbackWeb: 'opened on a website',
+    progressOpen: 'To my progress', progressText: 'puts these totals on one page with those of the other practice tools. They stay in your browser.',
+    updateNew: 'Version {v} is ready; you are using {now}. Click Update and choose this program file to replace it.',
+    updateInstall: 'Update', updateLater: 'Later', updateTitle: 'Updates', updateCheck: 'Check now', updateAuto: 'Check for updates automatically every day', updatePage: 'All versions on GitHub',
+    updateBusy: 'Checking.', updateNone: 'You have the latest version.', updateFail: 'Checking failed. Check your internet connection or try again later.',
+    updateSealed: 'A file is open, so internet is blocked. Click Clear first.',
+    updateSaved: 'Version {v} is in your downloads. Open that file; you can delete the old one.', updateWriteFail: 'Replacing failed. Download version {v} through Help, All versions on GitHub.',
+    updateDone: 'Updated to version {v}.', updateElsewhere: 'Version {v} is saved, but this is still the old file. Open the new one.',
+  },
+};
+</script>
+<script>
+'use strict';
+// Shared by all tools made from the starter kit: files, tables, language, theme, storage and updates.
+// Keep changes for one tool in app.js, so that this file stays the same everywhere.
+
+// ---------- without a screen (also used by test.js) ----------
+const Kit = {
+  // Reads comma, semicolon or tab separated text, with quotes, into rows of cells.
+  parseCsv(text) {
+    text = text.replace(/^\uFEFF/, '');
+    const first = text.split(/\r?\n/, 1)[0].replace(/"[^"]*"/g, '');
+    const sep = [';', '\t', ','].map((s) => [first.split(s).length, s]).sort((a, b) => b[0] - a[0])[0][1];
+    const rows = [];
+    let row = [], cell = '', quoted = false;
+    const endRow = () => { row.push(cell); if (row.length > 1 || row[0].trim()) rows.push(row); row = []; cell = ''; };
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c !== '"') cell += c;
+        else if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false;
+      } else if (c === '"' && cell === '') quoted = true;
+      else if (c === sep) { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; endRow(); }
+      else cell += c;
+    }
+    if (cell || row.length) endRow();
+    return rows;
+  },
+  // Dutch Excel expects a semicolon and a decimal comma. Text that Excel would run as a formula gets an apostrophe.
+  toCsv(rows, lang) {
+    const nl = lang === 'nl', sep = nl ? ';' : ',';
+    const cell = (v) => {
+      if (typeof v === 'number') return nl ? String(v).replace('.', ',') : String(v);
+      let s = String(v ?? '');
+      if (/^[=+\-@\t\r]/.test(s) && Kit.number(s) === null) s = `'${s}`;
+      return /[";,\t\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+    };
+    return '\uFEFF' + rows.map((r) => r.map(cell).join(sep)).join('\r\n') + '\r\n';
+  },
+  // '1.234,5', '1,234.5', '12,4' and '1e-3' become numbers; anything else becomes null.
+  // One separator is read as the decimal sign, so '1.234' is 1.234.
+  number(s) {
+    s = String(s).trim().replace(/[\s\u00a0\u202f]/g, '');
+    if (/^[+-]?\d{1,3}(\.\d{3})+,\d+$/.test(s) || /^[+-]?\d{1,3}(\.\d{3}){2,}$/.test(s)) s = s.replaceAll('.', '').replace(',', '.');
+    else if (/^[+-]?\d{1,3}(,\d{3})+\.\d+$/.test(s) || /^[+-]?\d{1,3}(,\d{3}){2,}$/.test(s)) s = s.replaceAll(',', '');
+    else s = s.replace(',', '.');
+    return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s) ? Number(s) : null;
+  },
+  isNewer(a, b) { // is version a newer than version b?
+    const [x, y] = [a, b].map((v) => v.split('.').map(Number));
+    const i = x.findIndex((n, k) => n !== y[k]);
+    return i >= 0 && x[i] > y[i];
+  },
+};
+globalThis.Kit = Kit;
+
+if (typeof document !== 'undefined') {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+  // ---------- storage ----------
+  // All tools on svgbml.github.io share one storage, so every key starts with the name of the tool.
+  const recall = (key, fallback = null) => { try { return JSON.parse(localStorage.getItem(`${TOOL.id}:${key}`)) ?? fallback; } catch { return fallback; } };
+  const remember = (key, value) => { try { localStorage.setItem(`${TOOL.id}:${key}`, JSON.stringify(value)); return true; } catch { return false; } };
+
+  // ---------- language and theme ----------
+  let lang = recall('lang') || (navigator.language.startsWith('nl') ? 'nl' : 'en');
+  const all = (key) => TEXT[lang][key] ?? KIT_TEXT[lang][key];
+  const t = (key, vars = {}) => all(key).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  const num = (n, digits = 2) => (n === null ? '' : n.toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB', { maximumFractionDigits: digits }));
+  const themes = ['system', 'light', 'dark'];
+  let theme = recall('theme', 'system');
+  function setTheme() {
+    if (theme === 'system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = theme;
+    $('theme').value = theme;
+  }
+  function renderText() {
+    document.documentElement.lang = lang;
+    document.title = t('app');
+    document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); });
+    $('lang').textContent = t('other');
+    $('lang').lang = lang === 'nl' ? 'en' : 'nl';
+    $('limits').replaceChildren(...all('limits').map((x) => el('li', {}, x)));
+    $('network').textContent = [TOOL.connect.length ? t('networkOther', { hosts: TOOL.connect.map((u) => new URL(u).host).join(', ') }) : t('networkSealed'), t('networkUpdates'), t('versionNow', { v: TOOL.version })].join(' ');
+    $('theme').replaceChildren(...themes.map((x) => el('option', { value: x }, t('theme_' + x))));
+    setTheme();
+    renderFeedback();
+    renderUpdate();
+    render(); // in app.js
+  }
+
+  // ---------- files ----------
+  function download(name, content, type = 'text/csv') {
+    const a = el('a', { href: URL.createObjectURL(new Blob([content], { type })), download: name });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+  // UTF-8, or the older Windows encoding that Excel and many instruments still write.
+  async function readText(file) {
+    const bytes = await file.arrayBuffer();
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch { return new TextDecoder('windows-1252').decode(bytes); }
+  }
+  // Calls open(files) for the file button and for files dropped anywhere in the window.
+  function onFiles(open) {
+    let depth = 0;
+    const hint = (on) => { $('hint').hidden = !on; };
+    const hasFiles = (e) => e.dataTransfer?.types.includes('Files');
+    $('files').onchange = async (e) => { const list = [...e.target.files]; e.target.value = ''; if (list.length) { seal(); await open(list); } };
+    addEventListener('dragenter', (e) => { if (!hasFiles(e)) return; e.preventDefault(); depth++; hint(true); });
+    addEventListener('dragleave', () => { if (--depth <= 0) { depth = 0; hint(false); } });
+    addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+    addEventListener('drop', async (e) => { if (!hasFiles(e)) return; e.preventDefault(); depth = 0; hint(false); const list = [...e.dataTransfer.files]; if (list.length) { seal(); await open(list); } });
+  }
+
+  // ---------- feedback ----------
+  // Fills in a new issue on GitHub. The person sees it there and sends it. Nothing from the person's files, answers or
+  // screen may go in here: only the name and version of the tool, the browser and the language.
+  function browserName(ua = navigator.userAgent) {
+    const [, name, v] = [['Edge', /Edg\w*\/(\d+)/], ['Opera', /OPR\/(\d+)/], ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/], ['Chrome', /(?:Chrome|CriOS)\/(\d+)/], ['Safari', /Version\/(\d+).*Safari/]]
+      .map(([n, re]) => [re.test(ua), n, ua.match(re)?.[1]]).find(([ok]) => ok) ?? [];
+    const on = [['Android', /Android/], ['iPhone/iPad', /iPhone|iPad/], ['Windows', /Windows/], ['macOS', /Macintosh/], ['Linux', /Linux|CrOS/]].find(([, re]) => re.test(ua))?.[0];
+    return [name ? `${name} ${v}` : '?', on].filter(Boolean).join(', ');
+  }
+  function feedbackUrl() {
+    const facts = [`${TOOL.id} ${TOOL.version}`, browserName(), t('feedbackLang'), t(location.protocol === 'file:' ? 'feedbackFile' : 'feedbackWeb')];
+    const body = `${t('feedbackWhat')}\n\n\n\n${t('feedbackBefore')}\n\n\n\n${t('feedbackPublic')}\n\n---\n${facts.join('\n')}\n`;
+    return `https://github.com/svgbml/${TOOL.id}/issues/new?body=${encodeURIComponent(body)}`;
+  }
+  const feedbackBox = el('div', { id: 'feedback' }); // the kit makes this itself, so index.html needs nothing for it
+  function renderFeedback() {
+    feedbackBox.replaceChildren(el('h3', {}, t('feedbackTitle')), el('p', {}, t('feedbackText')),
+      el('p', {}, el('a', { href: feedbackUrl(), target: '_blank', rel: 'noreferrer' }, t('feedbackOpen'))));
+    if (!feedbackBox.isConnected) $('updates').before(feedbackBox);
+  }
+
+  // ---------- progress of practice tools ----------
+  // Puts a link after an element that opens the page with the results of all practice tools.
+  // parts: [[name nl, name en, right, total], ...] in whole numbers, counted since the results were last cleared.
+  // points: the numbers are points instead of questions. Call it each time the results are drawn; without results it hides.
+  // Leave out a total whose parts are in the list too, or answers count twice. The part after # is not sent to a server.
+  const bothNames = (key) => [TEXT.nl[key], TEXT.en[key]];
+  const progressBox = el('p', { id: 'progressLink' });
+  function showProgress(after, parts, points = false) {
+    const p = parts.filter((x) => x[3] > 0);
+    const code = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({ v: 1, t: TOOL.id, k: points ? 'p' : 'n', p }))));
+    const href = `https://svgbml.github.io/#voortgang=${code.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+    progressBox.replaceChildren(el('a', { href, target: '_blank', rel: 'noreferrer' }, t('progressOpen')), ` ${t('progressText')}`);
+    progressBox.hidden = !p.length;
+    if (!progressBox.isConnected) after.after(progressBox);
+  }
+
+  // ---------- updates ----------
+  // The release workflow puts the newest program and latest.json on the branch "program".
+  // Only for the downloaded file: a page on the web is always the newest version.
+  const canUpdate = location.protocol === 'file:';
+  const source = `https://raw.githubusercontent.com/svgbml/${TOOL.id}/program/`;
+  const releases = `https://github.com/svgbml/${TOOL.id}/releases/latest`;
+  let updateState = null, newest = null, later = false, sealed = false; // newest: { version, bytes }, downloaded and checked
+  const get = async (name) => {
+    const r = await fetch(source + name, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(r.status);
+    return r;
+  };
+  function renderUpdate() {
+    const vars = { v: newest?.version, now: TOOL.version };
+    $('update').hidden = !newest || later;
+    $('updateText').textContent = newest ? t(updateState === 'updateSaved' || updateState === 'updateWriteFail' ? updateState : 'updateNew', vars) : '';
+    $('updates').hidden = !canUpdate;
+    $('updateAuto').checked = recall('auto', true);
+    $('updateCheck').disabled = sealed || updateState === 'updateBusy';
+    $('updatePage').href = releases;
+    $('updateState').textContent = sealed && !newest ? t('updateSealed') : updateState ? t(updateState, vars) : '';
+  }
+  async function checkUpdate() {
+    updateState = 'updateBusy';
+    renderUpdate();
+    try {
+      const { version, sha256 } = await (await get('latest.json')).json();
+      if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('version');
+      remember('newest', version);
+      if (Kit.isNewer(version, TOOL.version)) {
+        const bytes = await (await get(`v${version}.html`)).arrayBuffer();
+        const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('');
+        if (hash !== sha256) throw new Error('incomplete download');
+        newest = { version, bytes };
+        later = false;
+        updateState = 'updateNew';
+      } else updateState = 'updateNone';
+    } catch { updateState = 'updateFail'; } // offline, no release yet, or an incomplete download
+    remember('checked', Date.now());
+    renderUpdate();
+  }
+  // Chrome and Edge can replace the program itself; other browsers save the new file as a download.
+  async function installUpdate() {
+    const { version, bytes } = newest;
+    if (!globalThis.showSaveFilePicker) {
+      download(TOOL.file, bytes, 'text/html');
+      updateState = 'updateSaved';
+      return renderUpdate();
+    }
+    try {
+      const own = decodeURIComponent(location.pathname.split('/').pop()) || TOOL.file;
+      const handle = await showSaveFilePicker({ id: 'program', startIn: 'downloads', suggestedName: own, types: [{ accept: { 'text/html': ['.html'] } }] });
+      const out = await handle.createWritable();
+      await out.write(bytes);
+      await out.close();
+      remember('installed', version);
+      location.reload(); // the same file, now with the new version in it
+    } catch (e) {
+      if (e.name === 'AbortError') return; // the person closed the window
+      updateState = 'updateWriteFail';
+      renderUpdate();
+    }
+  }
+  // After this the browser refuses every connection until the page is loaded again.
+  // onFiles calls it; call it yourself when private data comes in another way, such as typing or pasting.
+  function seal() {
+    if (sealed || TOOL.connect.length) return;
+    sealed = true;
+    document.head.append(el('meta', { httpEquiv: 'Content-Security-Policy', content: "connect-src 'none'" }));
+    renderUpdate();
+  }
+
+  // ---------- start ----------
+  // app.js calls this once, after it has defined render().
+  function start() {
+    $('lang').onclick = () => { lang = lang === 'nl' ? 'en' : 'nl'; remember('lang', lang); renderText(); };
+    $('theme').onchange = () => { theme = $('theme').value; remember('theme', theme); setTheme(); };
+    $('help').onclick = () => $('about').showModal();
+    $('clear').onclick = () => location.reload(); // empties everything and allows the update check again
+    $('updateCheck').onclick = checkUpdate;
+    $('updateInstall').onclick = installUpdate;
+    $('updateLater').onclick = () => { later = true; renderUpdate(); };
+    $('updateAuto').onchange = () => remember('auto', $('updateAuto').checked);
+    renderText();
+    const installed = recall('installed'); // set just before the restart after an update
+    if (installed) {
+      remember('installed', null);
+      $('status').textContent = installed === TOOL.version ? t('updateDone', { v: installed }) : t('updateElsewhere', { v: installed });
+      if (installed !== TOOL.version) return;
+    }
+    const known = recall('newest') || TOOL.version;
+    if (canUpdate && recall('auto', true) && (Date.now() - recall('checked', 0) > 864e5 || Kit.isNewer(known, TOOL.version))) checkUpdate();
+  }
+  Object.assign(globalThis, { $, el, recall, remember, t, num, download, readText, onFiles, seal, start, showProgress, bothNames });
+  Object.defineProperty(globalThis, 'lang', { get: () => lang });
+}
+</script>
+<script>
+'use strict';
+// Redstone of Minecraft Java Edition, without a screen.
+// One step here is one redstone tick: 2 game ticks, 0.1 second.
+// Directions: 0 north (-z), 1 east (+x), 2 south (+z), 3 west (-x), 4 up, 5 down.
+// A cell is a plain object: { t: type, f: direction, ... }. Directions are stored as Minecraft stores them,
+// so a repeater or comparator has f pointing at its INPUT, and an observer at the block it watches.
+const DX = [0, 1, 0, -1, 0, 0], DY = [0, 0, 0, 0, 1, -1], DZ = [-1, 0, 1, 0, 0, 0], OPP = [2, 3, 0, 1, 5, 4];
+const FLOOR = Object.freeze({ t: 'stone' });
+
+// solid: conducts power and cuts dust. top: something can stand on it.
+const BLOCKS = {
+  stone: { solid: true, top: true }, glass: { top: true }, lamp: { solid: true, top: true }, target: { solid: true, top: true },
+  barrel: { solid: true, top: true }, rblock: { top: true }, observer: { top: true }, inert: {},
+  dust: { needs: true }, repeater: { needs: true }, comparator: { needs: true }, torch: { needs: true }, lever: { needs: true }, button: { needs: true },
+};
+const DIODE = { repeater: true, comparator: true };
+const SOURCES = { dust: true, torch: true, lever: true, button: true, rblock: true, target: true, comparator: true };
+
+class World {
+  constructor(w = 32, h = 8, d = 24) {
+    Object.assign(this, { w, h, d, tick: 0, seq: 0, cells: new Map(), pending: new Map(), toggles: new Map(), burnout: true });
+  }
+  key(x, y, z) { return (y * this.d + z) * this.w + x; }
+  inside(x, y, z) { return x >= 0 && z >= 0 && y >= 0 && x < this.w && z < this.d && y < this.h; }
+  // Under layer 0 lies an endless stone floor.
+  get(x, y, z) { return y === -1 ? FLOOR : this.inside(x, y, z) ? this.cells.get(this.key(x, y, z)) : undefined; }
+  at(k) { return this.cells.get(k); }
+  pos(k) { const x = k % this.w, r = (k - x) / this.w, z = r % this.d; return [x, (r - z) / this.d, z]; }
+  solid(x, y, z) { const c = this.get(x, y, z); return !!c && !!BLOCKS[c.t].solid; }
+  clone() {
+    const n = new World(this.w, this.h, this.d);
+    for (const [k, c] of this.cells) n.cells.set(k, { ...c, ...(c.s && { s: [...c.s] }) });
+    for (const [k, e] of this.pending) n.pending.set(k, { ...e });
+    for (const [k, l] of this.toggles) n.toggles.set(k, [...l]);
+    n.tick = this.tick; n.seq = this.seq; n.burnout = this.burnout;
+    return n;
+  }
+
+  // ---------- power ----------
+  // d is the direction from the block that asks to the block at x, y, z.
+  weak(x, y, z, d, dust = true) {
+    const c = this.get(x, y, z);
+    if (!c) return 0;
+    switch (c.t) {
+      case 'rblock': return 15;
+      case 'lever': case 'button': return c.on ? 15 : 0;
+      case 'torch': return c.on && d !== (c.f ?? 4) ? 15 : 0;
+      case 'repeater': return c.on && c.f === d ? 15 : 0;
+      case 'comparator': return c.f === d ? c.out : 0;
+      case 'observer': return c.on && c.f === d ? 15 : 0;
+      case 'dust': return !dust || d === 5 ? 0 : d === 4 ? c.p : c.s[OPP[d]] ? c.p : 0;
+      default: return 0;
+    }
+  }
+  strong(x, y, z, d, dust = true) {
+    const c = this.get(x, y, z);
+    if (!c) return 0;
+    switch (c.t) {
+      case 'lever': case 'button': return c.on && d === (c.f ?? 4) ? 15 : 0;
+      case 'torch': return c.on && d === 5 ? 15 : 0;
+      case 'repeater': case 'comparator': case 'observer': case 'dust': return this.weak(x, y, z, d, dust);
+      default: return 0;
+    }
+  }
+  // What a solid block carries, from all six sides.
+  carried(x, y, z, dust = true) {
+    let p = 0;
+    for (let d = 0; d < 6 && p < 15; d++) p = Math.max(p, this.strong(x + DX[d], y + DY[d], z + DZ[d], d, dust));
+    return p;
+  }
+  signal(x, y, z, d, dust = true) {
+    return this.solid(x, y, z) ? this.carried(x, y, z, dust) : this.weak(x, y, z, d, dust);
+  }
+  received(x, y, z, dust = true) {
+    let p = 0;
+    for (let d = 0; d < 6 && p < 15; d++) p = Math.max(p, this.signal(x + DX[d], y + DY[d], z + DZ[d], d, dust));
+    return p;
+  }
+
+  // ---------- dust ----------
+  connects(x, y, z, d) {
+    const c = this.get(x, y, z);
+    if (!c) return false;
+    if (c.t === 'repeater') return c.f === d || c.f === OPP[d];
+    if (c.t === 'observer') return c.f === d;
+    return !!SOURCES[c.t];
+  }
+  isDust(x, y, z) { return this.get(x, y, z)?.t === 'dust'; }
+  // Sides of a dust: 0 nothing, 1 connected, 2 connected and climbing the block next to it.
+  shape(x, y, z) {
+    const c = this.get(x, y, z), s = [0, 0, 0, 0], open = !this.solid(x, y + 1, z);
+    for (let d = 0; d < 4; d++) {
+      const nx = x + DX[d], nz = z + DZ[d];
+      if (open && this.isDust(nx, y + 1, nz)) s[d] = 2;
+      else if (this.connects(nx, y, nz, d) || (!this.solid(nx, y, nz) && this.isDust(nx, y - 1, nz))) s[d] = 1;
+    }
+    const ns = s[0] || s[2], ew = s[1] || s[3];
+    if (!ns && !ew) { if (!c.dot) s.fill(1); } else {
+      c.dot = false;
+      if (!ew) { s[0] ||= 1; s[2] ||= 1; }
+      if (!ns) { s[1] ||= 1; s[3] ||= 1; }
+    }
+    return s;
+  }
+  // Every dust that a dust can read from (back = false) or that can read from it (back = true).
+  // Dust climbs glass, but does not come down from it.
+  links(x, y, z, back, visit) {
+    const roofed = this.solid(x, y + 1, z);
+    for (let d = 0; d < 4; d++) {
+      const nx = x + DX[d], nz = z + DZ[d], wall = this.solid(nx, y, nz);
+      if (this.isDust(nx, y, nz)) visit(this.key(nx, y, nz));
+      if (this.isDust(nx, y + 1, nz) && !roofed && (wall || back)) visit(this.key(nx, y + 1, nz));
+      if (this.isDust(nx, y - 1, nz) && !wall && (!back || this.solid(x, y - 1, z))) visit(this.key(nx, y - 1, nz));
+    }
+  }
+  dustPower(x, y, z) {
+    let p = this.received(x, y, z, false);
+    this.links(x, y, z, false, (k) => { p = Math.max(p, this.at(k).p - 1); });
+    return p;
+  }
+  // Works out a whole network at once, then tells the neighbours of every dust that changed.
+  settleDust(start) {
+    const seen = new Map([[start, 0]]), steps = Array.from({ length: 16 }, () => []);
+    for (const k of seen.keys()) {
+      const [x, y, z] = this.pos(k), p = this.received(x, y, z, false);
+      seen.set(k, p);
+      steps[p].push(k);
+      const add = (n) => { if (!seen.has(n)) seen.set(n, 0); };
+      this.links(x, y, z, false, add);
+      this.links(x, y, z, true, add);
+    }
+    for (let p = 15; p > 1; p--) for (const k of steps[p]) {
+      if (seen.get(k) !== p) continue;
+      this.links(...this.pos(k), true, (n) => { if (seen.get(n) < p - 1) { seen.set(n, p - 1); steps[p - 1].push(n); } });
+    }
+    const changed = [];
+    for (const [k, p] of seen) if (this.at(k).p !== p) { this.at(k).p = p; changed.push(k); }
+    for (const k of changed) this.seen(k);
+    for (const k of changed) this.wake(...this.pos(k), true);
+  }
+
+  // ---------- inputs of repeaters and comparators ----------
+  rear(x, y, z, c) {
+    const nx = x + DX[c.f], nz = z + DZ[c.f], n = this.get(nx, y, nz);
+    let p = this.signal(nx, y, nz, c.f);
+    if (n?.t === 'dust') p = Math.max(p, n.p);
+    if (c.t === 'comparator') {
+      const behind = this.get(nx + DX[c.f], y, nz + DZ[c.f]);
+      if (n?.t === 'barrel') p = n.level;
+      else if (p < 15 && this.solid(nx, y, nz) && behind?.t === 'barrel') p = behind.level;
+    }
+    return p;
+  }
+  side(x, y, z, c, d) {
+    const nx = x + DX[d], nz = z + DZ[d], n = this.get(nx, y, nz);
+    if (!n) return 0;
+    if (c.t === 'repeater') return DIODE[n.t] ? this.strong(nx, y, nz, d) : 0;
+    return n.t === 'rblock' ? 15 : n.t === 'dust' ? n.p : this.strong(nx, y, nz, d);
+  }
+  sides(x, y, z, c) { return Math.max(this.side(x, y, z, c, (c.f + 1) % 4), this.side(x, y, z, c, (c.f + 3) % 4)); }
+  locked(x, y, z, c = this.get(x, y, z)) { return this.sides(x, y, z, c) > 0; }
+  compare(x, y, z, c) {
+    const a = this.rear(x, y, z, c), b = this.sides(x, y, z, c);
+    return b > a ? 0 : c.sub ? a - b : a;
+  }
+  // A repeater or comparator that points into the side or back of another one goes first.
+  first(x, y, z, c) {
+    const o = OPP[c.f], n = this.get(x + DX[o], y, z + DZ[o]);
+    return !!n && !!DIODE[n.t] && n.f !== o;
+  }
+  torchOff(x, y, z, c) { const d = c.f === undefined ? 5 : OPP[c.f]; return this.signal(x + DX[d], y + DY[d], z + DZ[d], d) > 0; }
+
+  // ---------- updates ----------
+  schedule(k, delay, priority = 0) {
+    if (!this.pending.has(k)) this.pending.set(k, { due: this.tick + delay, priority, seq: this.seq++ });
+  }
+  update(x, y, z) {
+    const c = this.get(x, y, z);
+    if (!c || c === FLOOR) return;
+    const k = this.key(x, y, z);
+    if (c.t === 'dust') { if (this.dustPower(x, y, z) !== c.p) this.settleDust(k); }
+    else if (c.t === 'torch') { if (c.on === this.torchOff(x, y, z, c)) this.schedule(k, 1); }
+    else if (c.t === 'repeater') {
+      if (!this.locked(x, y, z, c) && c.on !== this.rear(x, y, z, c) > 0) this.schedule(k, c.delay, this.first(x, y, z, c) ? -3 : c.on ? -2 : -1);
+    } else if (c.t === 'comparator') {
+      if (this.compare(x, y, z, c) !== c.out) this.schedule(k, 1, this.first(x, y, z, c) ? -1 : 0);
+    } else if (c.t === 'lamp') {
+      const lit = this.received(x, y, z) > 0;
+      if (lit && !c.on) { c.on = true; this.seen(k); } else if (!lit && c.on) this.schedule(k, 2);
+    }
+  }
+  // Updates the six neighbours, and with far also the neighbours of those.
+  wake(x, y, z, far) {
+    for (let d = 0; d < 6; d++) {
+      const nx = x + DX[d], ny = y + DY[d], nz = z + DZ[d];
+      this.update(nx, ny, nz);
+      if (far) for (let e = 0; e < 6; e++) if (e !== OPP[d]) this.update(nx + DX[e], ny + DY[e], nz + DZ[e]);
+    }
+  }
+  // The block changed how it looks: observers that watch it get a pulse.
+  seen(k) {
+    const [x, y, z] = this.pos(k);
+    for (let d = 0; d < 6; d++) {
+      const nx = x + DX[d], ny = y + DY[d], nz = z + DZ[d], n = this.get(nx, ny, nz);
+      if (n?.t === 'observer' && n.f === OPP[d] && !n.on) this.schedule(this.key(nx, ny, nz), 1);
+    }
+  }
+  changed(k) { this.seen(k); this.wake(...this.pos(k), true); }
+
+  // ---------- time ----------
+  run(k) {
+    const c = this.at(k), [x, y, z] = this.pos(k);
+    if (!c) return;
+    if (c.t === 'torch') {
+      const off = this.torchOff(x, y, z, c), log = (this.toggles.get(k) || []).filter((when) => this.tick - when <= 30);
+      if (c.on && off) {
+        c.on = false;
+        log.push(this.tick);
+        this.toggles.set(k, log);
+        this.changed(k);
+        c.burnt = this.burnout && log.length >= 8;
+        if (c.burnt) this.schedule(k, 80);
+      } else if (!c.on && !off && !(this.burnout && log.length >= 8)) { c.on = true; c.burnt = false; this.changed(k); }
+    } else if (c.t === 'repeater') {
+      if (this.locked(x, y, z, c)) return;
+      const on = this.rear(x, y, z, c) > 0;
+      if (c.on && !on) { c.on = false; this.changed(k); }
+      else if (!c.on) { c.on = true; this.changed(k); if (!on) this.schedule(k, c.delay, -2); } // short pulses become as long as the delay
+    } else if (c.t === 'comparator') {
+      const out = this.compare(x, y, z, c), flip = out > 0 !== c.out > 0;
+      if (out === c.out) return;
+      c.out = out;
+      if (flip) this.seen(k);
+      this.wake(x, y, z, true);
+    } else if (c.t === 'observer') {
+      c.on = !c.on;
+      if (c.on) this.schedule(k, 1);
+      this.changed(k);
+    } else if (c.t === 'lamp') {
+      if (c.on && !this.received(x, y, z)) { c.on = false; this.seen(k); }
+    } else if (c.t === 'button' && c.on) { c.on = false; this.changed(k); }
+  }
+  step() {
+    this.tick++;
+    const due = [...this.pending].filter(([, e]) => e.due <= this.tick).sort(([, a], [, b]) => a.priority - b.priority || a.seq - b.seq);
+    for (const [k, e] of due) if (this.pending.get(k) === e) { this.pending.delete(k); this.run(k); }
+    return due.length;
+  }
+  // Runs until nothing is waiting any more. False if the circuit is still busy after max ticks.
+  settle(max = 400) {
+    for (let i = 0; i < max; i++) { if (!this.pending.size) return true; this.step(); }
+    return !this.pending.size;
+  }
+
+  // ---------- building ----------
+  // Where the block hangs or stands on.
+  base(x, y, z, c) { const d = c.f === undefined || !['torch', 'lever', 'button'].includes(c.t) ? 5 : OPP[c.f]; return [x + DX[d], y + DY[d], z + DZ[d], d]; }
+  supported(x, y, z, c) {
+    if (!BLOCKS[c.t].needs) return true;
+    const [bx, by, bz] = this.base(x, y, z, c), b = this.get(bx, by, bz);
+    return !!b && !!BLOCKS[b.t].top;
+  }
+  static fresh(c) {
+    const n = { ...c };
+    if (['torch'].includes(n.t)) n.on ??= true;
+    if (['lever', 'button', 'repeater', 'lamp', 'observer'].includes(n.t)) n.on ??= false;
+    if (n.t === 'repeater') n.delay ??= 1;
+    if (n.t === 'comparator') { n.out ??= 0; n.sub ??= false; }
+    if (n.t === 'barrel') n.level ??= 0;
+    if (n.t === 'button') n.wood ??= false;
+    if (n.t === 'dust') { n.p ??= 0; n.s ??= [1, 1, 1, 1]; n.dot ??= false; }
+    return n;
+  }
+  // Places a block, or removes one with null. Things that lose their support break, as in the game.
+  // Returns the keys of what broke.
+  set(x, y, z, cell) {
+    if (!this.inside(x, y, z)) return [];
+    const k = this.key(x, y, z), broke = [];
+    this.pending.delete(k);
+    this.toggles.delete(k);
+    if (cell) this.cells.set(k, World.fresh(cell)); else this.cells.delete(k);
+    for (let d = 0; d < 6; d++) {
+      const nx = x + DX[d], ny = y + DY[d], nz = z + DZ[d], n = this.get(nx, ny, nz);
+      if (n && n !== FLOOR && !this.supported(nx, ny, nz, n)) broke.push(this.key(nx, ny, nz), ...this.set(nx, ny, nz, null));
+    }
+    this.refresh(x, y, z);
+    this.seen(k);
+    return broke;
+  }
+  // After building: new dust shapes, and an update for everything close by.
+  refresh(x, y, z) {
+    const near = [];
+    for (let dy = -2; dy <= 2; dy++) for (let dz = -2; dz <= 2; dz++) for (let dx = -2; dx <= 2; dx++) if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) <= 3) near.push([x + dx, y + dy, z + dz]);
+    const turned = near.filter((p) => this.isDust(...p) && this.reshape(...p));
+    for (const p of near) this.update(...p);
+    for (const p of turned) this.wake(...p, true);
+  }
+  reshape(x, y, z) {
+    const c = this.get(x, y, z), s = this.shape(x, y, z), same = s.every((v, i) => v === c.s[i]);
+    c.s = s;
+    if (!same) this.seen(this.key(x, y, z));
+    return !same;
+  }
+  // Fills the world with [x, y, z, cell] at once, for files and examples. Keeps the state the cells have.
+  load(list) {
+    for (const [x, y, z, c] of list) if (this.inside(x, y, z)) this.cells.set(this.key(x, y, z), World.fresh(c));
+    for (const [k, c] of this.cells) if (c.t === 'dust') c.s = this.shape(...this.pos(k));
+    for (const k of [...this.cells.keys()]) this.update(...this.pos(k));
+    for (const [k, c] of this.cells) if ((c.t === 'button' || c.t === 'observer') && c.on) this.schedule(k, c.t === 'observer' ? 1 : c.wood ? 15 : 10);
+    return this;
+  }
+  // The right mouse button in the game. Returns false if the block does nothing.
+  use(x, y, z) {
+    const c = this.get(x, y, z), k = this.key(x, y, z);
+    if (!c || c === FLOOR) return false;
+    if (c.t === 'lever') { c.on = !c.on; this.changed(k); }
+    else if (c.t === 'button') { if (!c.on) { c.on = true; this.schedule(k, c.wood ? 15 : 10); this.changed(k); } }
+    else if (c.t === 'repeater') { c.delay = c.delay % 4 + 1; this.seen(k); this.update(x, y, z); }
+    else if (c.t === 'comparator') { c.sub = !c.sub; this.seen(k); this.pending.delete(k); this.run(k); }
+    else if (c.t === 'barrel') this.fill(x, y, z, (c.level + 1) % 16);
+    else if (c.t === 'dust') {
+      if (!c.dot && ![0, 1, 2, 3].every((d) => c.s[d] === 1)) return false; // only a dot or a plus can be switched
+      c.dot = !c.dot;
+      if (!this.reshape(x, y, z)) return false;
+      this.wake(x, y, z, true);
+    } else return false;
+    return true;
+  }
+  fill(x, y, z, level) {
+    this.get(x, y, z).level = level;
+    this.wake(x, y, z, true); // reaches comparators next to it and behind one solid block
+  }
+
+  // ---------- questions ----------
+  find(...types) { return [...this.cells].filter(([, c]) => types.includes(c.t)).map(([k]) => k).sort((a, b) => a - b); }
+  // How strong a cell is now, 0 to 15.
+  level(k) {
+    const c = this.at(k);
+    if (!c) return 0;
+    switch (c.t) {
+      case 'dust': return c.p;
+      case 'comparator': return c.out;
+      case 'rblock': return 15;
+      case 'lever': case 'button': case 'torch': case 'repeater': case 'lamp': case 'observer': return c.on ? 15 : 0;
+      case 'barrel': return c.level;
+      default: return BLOCKS[c.t].solid ? this.carried(...this.pos(k)) : 0;
+    }
+  }
+  // Tries every combination of the levers. Every combination also runs in the opposite order;
+  // a result that then differs depends on what happened before, as in a latch.
+  truthTable(inputs = this.find('lever'), outputs = this.find('lamp'), max = 400) {
+    const n = inputs.length, rows = Array.from({ length: 2 ** n }, (_, i) => ({ in: inputs.map((_, b) => i >> (n - 1 - b) & 1) }));
+    const walk = (order, field) => {
+      const w = this.clone();
+      for (const i of order) {
+        w.toggles.clear(); // switching this fast must not burn out torches
+        inputs.forEach((k, b) => { if (w.at(k).on !== !!rows[i].in[b]) w.use(...w.pos(k)); });
+        const start = w.tick, stable = w.settle(max);
+        rows[i][field] = stable ? { ticks: w.tick - start, out: outputs.map((k) => w.level(k)) } : null;
+      }
+    };
+    const order = rows.map((_, i) => i);
+    walk(order, 'a');
+    walk([...order].reverse(), 'b');
+    return rows.map(({ in: input, a, b }) => ({
+      in: input, busy: !a || !b, out: a && b ? a.out : null,
+      past: !!a && !!b && a.out.some((v, i) => v !== b.out[i]), ticks: a && b ? Math.max(a.ticks, b.ticks) : null,
+    }));
+  }
+}
+Object.assign(globalThis, { World, BLOCKS, DIODE, DX, DY, DZ, OPP });
+if (typeof module !== 'undefined') module.exports = { World, BLOCKS };
+</script>
+<script>
+'use strict';
+// Reading and writing circuits: short text (examples and tests), JSON, Sponge .schem and .litematic.
+if (typeof require !== 'undefined' && typeof World === 'undefined') require('./engine.js');
+
+const Format = {
+  // ---------- short text ----------
+  // Layers from bottom to top, separated by a line with ---. One token per block:
+  // . empty   # stone   G glass   + dust   o dust as a dot   * torch (*e hangs on the block to its west)
+  // >2 repeater to the east with delay 2 (also < ^ v)   c> comparator   s> subtracting comparator
+  // L lever   B stone button   W wooden button   O lamp   X redstone block   T target   V7 barrel with signal 7   Ee observer looking east
+  parse(text) {
+    const cells = [], way = { n: 0, e: 1, s: 2, w: 3, u: 4, d: 5 }, flow = { '^': 0, '>': 1, v: 2, '<': 3 };
+    const layers = text.split(/^\s*---\s*$/m).map((l) => l.split('\n').map((r) => r.trim()).filter(Boolean).map((r) => r.split(/\s+/)));
+    layers.forEach((rows, y) => rows.forEach((row, z) => row.forEach((tok, x) => {
+      if (tok === '.') return;
+      const [a, b] = tok;
+      let c;
+      if (a in flow) c = { t: 'repeater', f: OPP[flow[a]], delay: +b || 1 };
+      else if ((a === 'c' || a === 's') && b in flow) c = { t: 'comparator', f: OPP[flow[b]], sub: a === 's' };
+      else if (a === 'V') c = { t: 'barrel', level: +tok.slice(1) || 0 };
+      else {
+        const t = { '#': 'stone', G: 'glass', '+': 'dust', o: 'dust', '*': 'torch', L: 'lever', B: 'button', W: 'button', O: 'lamp', X: 'rblock', T: 'target', E: 'observer' }[a];
+        if (!t) throw new Error(`token ${tok}`);
+        c = { t, ...(b in way && { f: way[b] }), ...(a === 'o' && { dot: true }), ...(a === 'W' && { wood: true }) };
+      }
+      cells.push([x, y, z, c]);
+    })));
+    return cells;
+  },
+  world(text, w = 32, h = 8, d = 24, x0 = 0, z0 = 0) {
+    return new World(w, h, d).load(Format.parse(text).map(([x, y, z, c]) => [x + x0, y, z + z0, c]));
+  },
+  list(world) { return [...world.cells].map(([k, c]) => [...world.pos(k), c]).sort((a, b) => a[1] - b[1] || a[2] - b[2] || a[0] - b[0]); },
+
+  // ---------- JSON ----------
+  toJson(world) {
+    return JSON.stringify({ redstone: 1, size: [world.w, world.h, world.d], blocks: Format.list(world).map(([x, y, z, { s, burnt, ...c }]) => [x, y, z, c]) });
+  },
+  fromJson(text) {
+    const j = JSON.parse(text), int = (n, lo, hi) => Number.isInteger(n) && n >= lo && n <= hi;
+    if (j?.redstone !== 1 || !Array.isArray(j.blocks) || !Array.isArray(j.size) || !j.size.every((n) => int(n, 1, Format.MAX))) throw new Error('not a circuit');
+    const cells = j.blocks.map(([x, y, z, c]) => {
+      if (![x, y, z].every((n) => int(n, 0, Format.MAX)) || !c || !Object.hasOwn(BLOCKS, c.t)) throw new Error('unknown block');
+      const n = { t: c.t }, flat = ['repeater', 'comparator'].includes(c.t);
+      if (flat || c.t === 'observer' || c.f !== undefined) { if (!int(c.f, 0, flat ? 3 : 5)) throw new Error('direction'); n.f = c.f; }
+      for (const b of ['on', 'sub', 'dot', 'wood']) if (c[b] !== undefined) n[b] = !!c[b];
+      for (const [b, lo, hi] of [['p', 0, 15], ['out', 0, 15], ['level', 0, 15], ['delay', 1, 4]]) if (c[b] !== undefined) { if (!int(c[b], lo, hi)) throw new Error(b); n[b] = c[b]; }
+      for (const b of ['label', 'n']) if (typeof c[b] === 'string') n[b] = c[b].slice(0, 200);
+      return [x, y, z, n];
+    });
+    return { size: j.size, cells, odd: {} };
+  },
+  MAX: 256,
+
+  // ---------- block names of Minecraft ----------
+  FACES: ['north', 'east', 'south', 'west', 'up', 'down'],
+  name(c, locked) {
+    const F = Format.FACES, put = (id, p) => `minecraft:${id}[${Object.entries(p).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => `${k}=${v}`).join(',')}]`;
+    const hang = () => (c.f === undefined ? { face: 'floor', facing: 'north' } : c.f === 5 ? { face: 'ceiling', facing: 'north' } : { face: 'wall', facing: F[c.f] });
+    switch (c.t) {
+      case 'stone': return c.n || 'minecraft:stone';
+      case 'glass': return c.n || 'minecraft:glass';
+      case 'inert': return c.n;
+      case 'lamp': return put('redstone_lamp', { lit: c.on });
+      case 'target': return put('target', { power: 0 });
+      case 'rblock': return 'minecraft:redstone_block';
+      case 'barrel': return put('barrel', { facing: 'up', open: false });
+      case 'observer': return put('observer', { facing: F[c.f], powered: c.on });
+      case 'dust': return put('redstone_wire', { ...Object.fromEntries(c.s.map((v, i) => [F[i], ['none', 'side', 'up'][v]])), power: c.p });
+      case 'torch': return c.f === undefined ? put('redstone_torch', { lit: c.on }) : put('redstone_wall_torch', { facing: F[c.f], lit: c.on });
+      case 'repeater': return put('repeater', { delay: c.delay, facing: F[c.f], locked, powered: c.on });
+      case 'comparator': return put('comparator', { facing: F[c.f], mode: c.sub ? 'subtract' : 'compare', powered: c.out > 0 });
+      case 'lever': return put('lever', { ...hang(), powered: c.on });
+      case 'button': return put(c.wood ? 'oak_button' : 'stone_button', { ...hang(), powered: c.on });
+    }
+  },
+  // Turns a block of Minecraft into a cell. known = false: it takes up space here, but does nothing.
+  cell(full) {
+    const [, id, props = ''] = /^(?:minecraft:)?([^[]+)(?:\[(.*)\])?$/.exec(full) || [];
+    if (!id) return { c: null, known: false };
+    if (/^(cave_|void_)?air$/.test(id)) return { c: null, known: true };
+    const p = Object.fromEntries(props.split(',').filter(Boolean).map((s) => s.split('='))), f = Format.FACES.indexOf(p.facing), on = p.powered === 'true';
+    const ok = (c) => ({ c, known: true });
+    const hang = () => (p.face === 'floor' ? {} : { f: p.face === 'ceiling' ? 5 : Math.max(f, 0) });
+    const flat = f >= 0 && f < 4 ? f : 0;
+    if (id === 'redstone_wire') return ok({ t: 'dust', p: Math.min(15, +p.power || 0), dot: ['north', 'east', 'south', 'west'].every((k) => (p[k] ?? 'none') === 'none') });
+    if (id === 'redstone_torch') return ok({ t: 'torch', on: p.lit !== 'false' });
+    if (id === 'redstone_wall_torch') return ok({ t: 'torch', on: p.lit !== 'false', f: flat });
+    if (id === 'repeater') return ok({ t: 'repeater', f: flat, delay: Math.min(4, Math.max(1, +p.delay || 1)), on });
+    if (id === 'comparator') return ok({ t: 'comparator', f: flat, sub: p.mode === 'subtract' });
+    if (id === 'lever') return ok({ t: 'lever', on, ...hang() });
+    if (/_button$/.test(id)) return ok({ t: 'button', on, wood: !/stone/.test(id), ...hang() });
+    if (id === 'redstone_lamp') return ok({ t: 'lamp', on: p.lit === 'true' });
+    if (id === 'redstone_block') return ok({ t: 'rblock' });
+    if (id === 'target') return ok({ t: 'target' });
+    if (id === 'observer') return ok({ t: 'observer', f: Math.max(f, 0), on });
+    if (id === 'barrel') return ok({ t: 'barrel' });
+    if (/_slab$/.test(id)) return ok({ t: p.type === 'double' ? 'stone' : p.type === 'top' ? 'glass' : 'inert', n: full });
+    if (/glass$|^glowstone$|^sea_lantern$/.test(id)) return ok({ t: 'glass', n: full });
+    if (/^(.*_(wool|concrete|planks|terracotta|log|wood|ore|bricks)|stone|smooth_stone|cobblestone|bricks|dirt|grass_block|andesite|diorite|granite|deepslate|bedrock|netherrack|obsidian|sandstone|terracotta|(iron|gold|diamond|emerald|lapis|coal|quartz|copper|netherite)_block)$/.test(id)) return ok({ t: 'stone', n: full });
+    return { c: { t: 'inert', n: full }, known: false };
+  },
+
+  // ---------- NBT ----------
+  nbt(bytes) {
+    const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), text = new TextDecoder();
+    let i = 0;
+    const len = (size) => { const n = v.getInt32(i); i += 4; if (n < 0 || n * size > bytes.length - i) throw new Error('NBT length'); return n; };
+    const str = () => { const n = v.getUint16(i); i += 2; const s = text.decode(bytes.subarray(i, i + n)); i += n; return s; };
+    const read = (type, depth) => {
+      if (depth > 64) throw new Error('NBT depth');
+      let r;
+      switch (type) {
+        case 1: return v.getInt8(i++);
+        case 2: r = v.getInt16(i); i += 2; return r;
+        case 3: r = v.getInt32(i); i += 4; return r;
+        case 4: r = v.getBigInt64(i); i += 8; return r;
+        case 5: r = v.getFloat32(i); i += 4; return r;
+        case 6: r = v.getFloat64(i); i += 8; return r;
+        case 7: { const n = len(1); r = bytes.subarray(i, i + n); i += n; return r; }
+        case 8: return str();
+        case 9: { const kind = v.getUint8(i++), n = len(kind ? 1 : 0); return Array.from({ length: kind ? n : 0 }, () => read(kind, depth + 1)); }
+        case 10: { r = Object.create(null); for (let k; (k = v.getUint8(i++));) { const name = str(); r[name] = read(k, depth + 1); } return r; }
+        case 11: return Array.from({ length: len(4) }, () => { const n = v.getInt32(i); i += 4; return n; });
+        case 12: return Array.from({ length: len(8) }, () => { const n = v.getBigUint64(i); i += 8; return n; });
+        default: throw new Error('NBT type');
+      }
+    };
+    if (v.getUint8(i++) !== 10) throw new Error('NBT root');
+    const root = str(), value = read(10, 0);
+    return root === '' && value.Schematic ? value.Schematic : value;
+  },
+  // Values are [type, value]: 1 byte, 2 short, 3 int, 7 bytes, 8 text, 9 list of compounds, 10 compound, 11 ints.
+  writeNbt(name, compound) {
+    const out = [], enc = new TextEncoder();
+    const int = (n, size) => { for (let s = size - 1; s >= 0; s--) out.push(n >> (8 * s) & 255); };
+    const str = (s) => { const b = enc.encode(s); int(b.length, 2); for (const x of b) out.push(x); };
+    const body = {
+      1: (n) => int(n, 1), 2: (n) => int(n, 2), 3: (n) => int(n, 4), 7: (b) => { int(b.length, 4); for (const x of b) out.push(x & 255); }, 8: str,
+      9: (l) => { int(10, 1); int(l.length, 4); l.forEach(body[10]); },
+      10: (o) => { for (const [k, [type, val]] of Object.entries(o)) { out.push(type); str(k); body[type](val); } out.push(0); },
+      11: (l) => { int(l.length, 4); l.forEach((n) => int(n, 4)); },
+    };
+    out.push(10); str(name); body[10](compound);
+    return Uint8Array.from(out);
+  },
+  async pipe(bytes, stream) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); },
+
+  // ---------- .schem (Sponge version 2, for WorldEdit and Litematica) ----------
+  // Items needed in a barrel (27 slots of 64) for a comparator signal.
+  items(level) { return level < 1 ? 0 : level === 1 ? 1 : Math.ceil((level - 1) / 14 * 1728); },
+  barrelLevel(items) {
+    const full = (items || []).reduce((n, i) => n + Number(i.Count ?? i.count ?? 1) / 64, 0);
+    return full ? Math.min(15, 1 + Math.floor(full / 27 * 14)) : 0;
+  },
+  schem(world) {
+    let list = Format.list(world);
+    if (!list.length) throw new Error('empty');
+    // The endless floor is not a block of the circuit: add stone where something stands on it.
+    list = [...list.filter(([, y, , c]) => y === 0 && c.t !== 'inert' && BLOCKS[c.t].needs && (c.f === undefined || DIODE[c.t])).map(([x, , z]) => [x, -1, z, { t: 'stone' }]), ...list];
+    const lo = [0, 1, 2].map((a) => Math.min(...list.map((e) => e[a]))), size = [0, 1, 2].map((a) => Math.max(...list.map((e) => e[a])) - lo[a] + 1);
+    const palette = { 'minecraft:air': 0 }, data = new Array(size[0] * size[1] * size[2]).fill(0), extra = [];
+    for (const [x, y, z, c] of list) {
+      const p = [x - lo[0], y - lo[1], z - lo[2]];
+      data[(p[1] * size[2] + p[2]) * size[0] + p[0]] = palette[Format.name(c, c.t === 'repeater' && world.locked(x, y, z))] ??= Object.keys(palette).length;
+      if (c.t === 'comparator') extra.push({ Pos: [11, p], Id: [8, 'minecraft:comparator'], OutputSignal: [3, c.out] });
+      if (c.t === 'barrel') {
+        const Items = [];
+        for (let n = Format.items(c.level), slot = 0; n > 0; n -= 64) Items.push({ Slot: [1, slot++], id: [8, 'minecraft:redstone'], Count: [1, Math.min(64, n)] });
+        extra.push({ Pos: [11, p], Id: [8, 'minecraft:barrel'], Items: [9, Items] });
+      }
+    }
+    const bytes = [];
+    for (let n of data) { for (; n > 127; n >>>= 7) bytes.push(n & 127 | 128); bytes.push(n); }
+    return Format.writeNbt('Schematic', {
+      Version: [3, 2], DataVersion: [3, 3700], Width: [2, size[0]], Height: [2, size[1]], Length: [2, size[2]], Offset: [11, [0, 0, 0]],
+      PaletteMax: [3, Object.keys(palette).length], Palette: [10, Object.fromEntries(Object.entries(palette).map(([k, v]) => [k, [3, v]]))],
+      BlockData: [7, bytes], BlockEntities: [9, extra], Entities: [9, []], Metadata: [10, { WEOffsetX: [3, 0], WEOffsetY: [3, 0], WEOffsetZ: [3, 0] }],
+    });
+  },
+  fromNbt(root) {
+    const found = [], extra = new Map(), at = (p) => p.join();
+    const check = (size) => { if (!size.every((n) => n >= 1 && n <= Format.MAX) || size[0] * size[1] * size[2] > 4e6) throw new Error('too big'); };
+    if (root.Regions) { // Litematica
+      for (const r of Object.values(root.Regions)) {
+        const S = r.Size, P = r.Position, dim = [S.x, S.y, S.z], size = dim.map(Math.abs);
+        check(size);
+        const low = [P.x, P.y, P.z].map((p, i) => (dim[i] < 0 ? p + dim[i] + 1 : p));
+        const names = r.BlockStatePalette.map((b) => b.Name + (b.Properties ? `[${Object.entries(b.Properties).map((e) => e.join('=')).join(',')}]` : ''));
+        const bits = Math.max(2, Math.ceil(Math.log2(names.length))), mask = (1n << BigInt(bits)) - 1n, words = r.BlockStates;
+        for (let i = 0, n = size[0] * size[1] * size[2]; i < n; i++) {
+          const bit = i * bits, w = bit >> 6, off = bit & 63;
+          let v = words[w] >> BigInt(off);
+          if (off + bits > 64) v |= words[w + 1] << BigInt(64 - off);
+          const x = i % size[0], z = (i - x) / size[0] % size[2], y = Math.floor(i / (size[0] * size[2]));
+          found.push([low[0] + x, low[1] + y, low[2] + z, names[Number(v & mask)]]);
+        }
+        for (const e of r.TileEntities || []) extra.set(at([low[0] + e.x, low[1] + e.y, low[2] + e.z]), e);
+      }
+    } else { // Sponge, version 2 or 3
+      const box = root.Version === 3 ? root.Blocks : root, size = [root.Width, root.Height, root.Length].map((n) => n & 0xffff), data = box?.BlockData ?? box?.Data;
+      if (!data || !box.Palette) throw new Error('no blocks');
+      check(size);
+      const names = [];
+      for (const [k, v] of Object.entries(box.Palette)) names[v] = k;
+      let i = 0;
+      for (let n = 0; i < data.length; n++) {
+        let v = 0, shift = 0, b;
+        do { b = data[i++]; v |= (b & 127) << shift; shift += 7; } while (b & 128 && i < data.length);
+        const x = n % size[0], z = (n - x) / size[0] % size[2], y = Math.floor(n / (size[0] * size[2]));
+        found.push([x, y, z, names[v]]);
+      }
+      for (const e of box.BlockEntities || []) extra.set(at(e.Pos), e.Data ?? e);
+    }
+    const odd = {}, seen = new Map(), cells = [];
+    for (const [x, y, z, name] of found) {
+      if (name === undefined) throw new Error('palette');
+      if (!seen.has(name)) seen.set(name, Format.cell(name));
+      const { c, known } = seen.get(name);
+      if (!known) { const id = name.replace(/^minecraft:|\[.*$/g, ''); odd[id] = (odd[id] || 0) + 1; }
+      if (!c) continue;
+      const more = c.t === 'barrel' || c.t === 'comparator' ? extra.get(at([x, y, z])) : null;
+      cells.push([x, y, z, { ...c, ...(c.t === 'barrel' && { level: Format.barrelLevel(more?.Items) }), ...(c.t === 'comparator' && { out: Math.max(0, Math.min(15, Number(more?.OutputSignal) || 0)) }) }]);
+    }
+    if (!cells.length) throw new Error('empty');
+    let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (const e of cells) { lo = lo.map((n, a) => Math.min(n, e[a])); hi = hi.map((n, a) => Math.max(n, e[a])); }
+    const size = hi.map((n, a) => n - lo[a] + 1);
+    check(size);
+    return { size, cells: cells.map(([x, y, z, c]) => [x - lo[0], y - lo[1], z - lo[2], c]), odd };
+  },
+  // Any file this program can open.
+  async read(bytes) {
+    if (bytes[0] === 0x1f && bytes[1] === 0x8b) return Format.fromNbt(Format.nbt(await Format.pipe(bytes, new DecompressionStream('gzip'))));
+    if (bytes[0] === 10) return Format.fromNbt(Format.nbt(bytes));
+    return Format.fromJson(new TextDecoder().decode(bytes));
+  },
+};
+globalThis.Format = Format;
+if (typeof module !== 'undefined') module.exports = Format;
+</script>
+<script>
+'use strict';
+// Circuits for the example list; the notation is explained in format.js.
+// check: the lamp for every position of the levers, first lever first, as test.js expects it (00, 01, 10, 11).
+globalThis.EXAMPLES = [
+  { id: 'not', check: '10', map: `
+    L + # *e + O` },
+  { id: 'or', check: '0111', map: `
+    L + + . .
+    . . + >1 O
+    L + + . .` },
+  { id: 'and', check: '0001', map: `
+    L + + # .  .
+    . . . # *e O
+    L + + # .  .
+    ---
+    . . . * . .
+    . . . + . .
+    . . . * . .` },
+  { id: 'xor', check: '0110', map: `
+    L + + + + # *e + . .
+    . . . + . + .  + . .
+    . . . # *e + . + + O
+    . . . + . + .  + . .
+    L + + + + # *e + . .` },
+  { id: 'lock', check: '0000000000010000', map: `
+    Ln . Ln . Ln . Ln . . .  .
+    #  . #  . #  . #  . . .  .
+    *s . +  . *s . *s . . .  .
+    +  + +  + +  + +  + # *e O` },
+  { id: 'latch', map: `
+    B + # *e + + O
+    . . + .  + . .
+    O + + *w # + B` },
+  { id: 'hold', map: `
+    L + + >1 + O
+    . . . ^1 . .
+    L + + +  . .` },
+  { id: 'clock', map: `
+    *n + + + O
+    # <4 + . .
+    Ls . . . .` },
+  { id: 'subtract', map: `
+    V12 s> + + + + + + + +
+    .   c^ . . . . . . . .
+    .   V5 . . . . . . . .` },
+  { id: 'observer', map: `
+    L + + O Ew >4 + O` },
+  { id: 'glass', check: '01', map: `
+    L + G .
+    ---
+    . G + .
+    ---
+    . + G .
+    ---
+    . . + O` },
+  { id: 'burnout', map: `
+    # *e +
+    + .  +
+    + +  +` },
+];
+</script>
+<script>
+'use strict';
+// Both languages need the same keys; test.js checks that. Dutch block names are those of the game itself.
+globalThis.SOURCE_LINKS = [
+  ['Minecraft Wiki: Redstone mechanics', 'https://minecraft.wiki/w/Redstone_mechanics'], ['Redstone Dust', 'https://minecraft.wiki/w/Redstone_Dust'], ['Redstone Repeater', 'https://minecraft.wiki/w/Redstone_Repeater'],
+  ['Redstone Comparator', 'https://minecraft.wiki/w/Redstone_Comparator'], ['Redstone Torch', 'https://minecraft.wiki/w/Redstone_Torch'], ['Redstone Lamp', 'https://minecraft.wiki/w/Redstone_Lamp'], ['Button', 'https://minecraft.wiki/w/Button'],
+  ['Observer', 'https://minecraft.wiki/w/Observer'], ['MCHPRS (MIT)', 'https://github.com/MCHPR/MCHPRS'],
+];
+globalThis.TEXT = {
+  nl: {
+    app: 'Redstone Simulator', examples: 'Voorbeeld', pick: 'Kies een schakeling', open: 'Openen', save: 'Opslaan', undo: 'Terug', redo: 'Opnieuw', clear: 'Leegmaken', cleared: 'Het veld is leeg. Met Terug krijg je de schakeling terug.',
+    blocks: 'Blokken', hand: 'Bedienen', erase: 'Weghalen', stone: 'Steen', glass: 'Glas', dust: 'Redstone', torch: 'Redstonefakkel', repeater: 'Versterker', comparator: 'Vergelijker', lever: 'Hendel', button: 'Stenen knop', woodButton: 'Houten knop',
+    lamp: 'Redstonelamp', rblock: 'Redstoneblok', barrel: 'Vat', observer: 'Observeerder', target: 'Doelwit', air: 'Lege plek', turn: 'Draaien (R)', toWay: 'wijst naar {way}', standing: 'staat op de vloer', hanging: 'hangt aan het blok: {way}',
+    ways: 'noord,oost,zuid,west,boven,onder', layer: 'Laag {n} van {of}', upLabel: 'Laag omhoog', downLabel: 'Laag omlaag', zoomInLabel: 'Inzoomen', zoomOutLabel: 'Uitzoomen', fit: 'Alles', spin: 'Draai beeld',
+    needsWall: 'Hier is geen blok om aan te hangen. Zet eerst een blok neer, of kies met Draaien een andere kant.', needsFloor: 'Hier kan niets op staan. Vervang eerst het blok in de laag hieronder.', propped: 'Er is een steen onder gezet, want dit moet ergens op staan.', broke: 'Er is ook iets losgeraakt dat hieraan vastzat: {n}. Met Terug maak je het ongedaan.',
+    signal: 'Signaal', name: 'Naam', track: 'Toon in het tijddiagram', needed: 'Benodigde blokken',
+    startTitle: 'Klik op een blok', startText: 'Je ziet hier hoe sterk het signaal is en waardoor. Klik op een hendel om hem om te zetten.', emptyText: 'Hier staat niets.',
+    dustOn: 'Signaalsterkte {p} van 15.', dustOff: 'Geen signaal.', pointsTo: 'Wijst naar: {to}. Alleen blokken in die richting en het blok eronder krijgen stroom.', dustDot: 'Dit is een punt: alleen het blok eronder krijgt stroom.',
+    hard: 'Sterk aangestuurd ({p}). Redstone ernaast krijgt hier ook stroom van.', soft: 'Zwak aangestuurd ({p}), alleen door redstone. Lampen, fakkels en versterkers ernaast reageren wel, andere redstone niet.', unpowered: 'Krijgt geen stroom.', barrelText: 'Een vergelijker leest hier signaal {p}.',
+    torchOn: 'Aan: het blok waar hij aan vastzit krijgt geen stroom.', torchOff: 'Uit: het blok waar hij aan vastzit krijgt stroom, of hij wisselt over 1 tik.', torchBurnt: 'Doorgebrand: hij ging acht keer uit binnen 3 seconden. Een verandering ernaast zet hem later weer aan.',
+    repeaterText: 'Vertraging {d} (= {s} seconde). Klik met Bedienen om te wijzigen.', isLocked: 'Vergrendeld door een versterker of vergelijker aan de zijkant.', isOn: 'Aan.', isOff: 'Uit.',
+    compares: 'Vergelijkt: laat het signaal van achter door als geen zijkant sterker is.', subtracts: 'Trekt af: signaal van achter min de sterkste zijkant.', comparatorText: 'Achter {a}, zijkant {b}, uitgang {out}.',
+    lampOn: 'Aan. Krijgt stroom van: {from}.', buttonText: 'Blijft {d} tikken ({s} seconde) ingedrukt.', observerText: 'Kijkt naar {to}. Geeft aan de andere kant 1 tik signaal als dat blok verandert.', inertText: 'Dit blok neemt plaats in, maar de simulator laat het niets doen.',
+    rblockText: 'Geeft altijd signaal 15.', glassText: 'Geleidt niet en snijdt redstone niet af. Een signaal klimt er wel op, maar komt er niet vanaf naar beneden.',
+    play: 'Afspelen', pause: 'Pauze', step: '1 tik', speed: 'Tempo', speedGame: '{n} tikken/s (spel)', speedOther: '{n} tikken/s', tick: 'Tik {n} ({s} s)', table: 'Waarheidstabel', scopeEmpty: 'Zet een hendel, knop of lamp neer om hier het verloop te zien.', more: 'nog {n}',
+    lampShort: 'Lamp ', buttonShort: 'Knop ', planLabel: 'Bouwveld, laag {layer}, {n} blokken. Pijltjes verplaatsen, Enter plaatst of bedient, Delete haalt weg.', isoLabel: 'De schakeling schuin van boven', scopeLabel: 'Tijddiagram met {n} signalen',
+    opened: '{name} is geopend.', openedOdd: '{name} is geopend. {n} blokken doen hier niets: {list}.', bad: '{name} is geen schakeling die dit programma kan lezen.', tooBig: '{name} is te groot (hoogstens 256 blokken per kant).',
+    saveTitle: 'Schakeling opslaan', saveJson: 'Voor deze simulator (.json)', saveJsonText: 'Om later verder te werken, met de namen erbij.', saveSchem: 'Voor Minecraft (.schem)', saveSchemText: 'Om in je wereld te plakken met WorldEdit of Litematica.',
+    tableIntro: 'Alle standen van de hendels, uitgerekend tot de schakeling stil is. 1 is aan, 0 is uit.', tablePast: 'Deze schakeling heeft een geheugen: bij de gemarkeerde rijen hangt de uitkomst af van wat er eerder gebeurde.', tableNone: 'Zet minstens één hendel en één lamp neer. De tabel probeert alle standen van de hendels en kijkt naar de lampen.', tableMany: 'Er staan {n} hendels. De tabel werkt tot en met 6 hendels (64 rijen).',
+    noteHead: 'Stil na (tikken)', rowBusy: 'wordt niet stil', rowPast: 'hangt af van het verleden', rowTicks: '{n}', tableSave: 'Opslaan als CSV', tableFile: 'waarheidstabel.csv',
+    controlsTitle: 'Bediening',
+    controls: ['Kies links een blok en klik op het veld. Slepen legt een rij van steen, glas of redstone.', 'Rechtsklikken haalt weg. R draait het gekozen blok.', 'Bedienen: klik op een hendel, knop, versterker, vergelijker, vat of los stuk redstone. Slepen verschuift het veld.', 'Scrollen zoomt. Page Up en Page Down wisselen van laag. De laag eronder schemert door.', 'Spatie start en pauzeert, punt zet 1 tik, Ctrl+Z maakt ongedaan.', 'Met het toetsenbord: pijltjes, Enter en Delete op het veld.'],
+    limitsTitle: 'Waar je op moet letten',
+    limits: ['De regels zijn die van Minecraft Java Edition. Bedrock werkt op punten anders.', 'Er zijn geen zuigers, trechters, deuren, rails of andere bewegende delen. In een geopend bestand blijven ze staan, maar ze doen niets.', 'De simulator rekent in redstonetikken van 0,1 seconde. Trucs met halve tikken (0-tick, 1 gametick) kloppen niet.', 'In het spel kan de volgorde van updates afhangen van de plek in de wereld. Zulke schakelingen kunnen zich daar anders gedragen.', 'Een doelwit doet hier mee als blok dat redstone naar zich toe trekt, zonder pijlen.', 'De waarheidstabel herkent geheugen door de standen in twee volgordes te proberen. Een geheugen dat dan toevallig gelijk uitkomt, valt niet op.', 'Onder laag 1 ligt een stenen vloer.', 'Dit programma is niet naast een echte Minecraft-wereld gelegd.'],
+    sourcesTitle: 'Bronnen', sourcesText: 'De regels komen uit:', mojang: 'Geen officieel Minecraft-product. Niet goedgekeurd door of verbonden met Mojang of Microsoft. De tekeningen zijn zelf gemaakt.',
+    networkSealed: 'Je schakelingen blijven op je eigen computer.', ex_not: 'NOT: omkeren', ex_or: 'OR: minstens één', ex_and: 'AND: allebei', ex_xor: 'XOR: precies één', ex_lock: 'Cijferslot met 4 hendels', ex_latch: 'Geheugen met twee knoppen', ex_hold: 'Vasthouden met een versterker', ex_clock: 'Klok', ex_subtract: 'Aftrekken: 12 min 5', ex_observer: 'Observeerder', ex_glass: 'Omhoog langs glas', ex_burnout: 'Doorbrandende fakkel',
+    ex_not_text: 'De fakkel gaat uit zodra zijn blok stroom krijgt. Zet hendel A om.', ex_or_text: 'De versterker laat het signaal maar één kant op.', ex_and_text: 'Twee fakkels in laag 2 keren A en B om. De fakkel aan de zijkant gaat pas aan als beide uit zijn.', ex_xor_text: 'Zet hendel A en B om: de lamp brandt als precies één van de twee aan staat.', ex_lock_text: 'De lamp brandt alleen bij A aan, B uit, C aan en D aan.', ex_latch_text: 'Elke knop zet de lampen om, en ze blijven zo staan.', ex_hold_text: 'Zolang B aan staat, onthoudt de lamp de stand van A.', ex_clock_text: 'De lamp knippert vanzelf. De hendel zet de klok stil.', ex_subtract_text: 'Twee vaten geven signaal 12 en 5. Klik op een vat om het signaal te wijzigen.', ex_observer_text: 'De observeerder ziet lamp 1 veranderen, bij aan en bij uit. De versterker maakt de korte puls langer.', ex_glass_text: 'Het signaal klimt langs glas naar laag 4. Omlaag zou zo niet werken.', ex_burnout_text: 'De fakkel schakelt zichzelf uit en brandt na acht keer door. Kijk in het tijddiagram.',
+  },
+  en: {
+    app: 'Redstone Simulator', examples: 'Example', pick: 'Choose a circuit', open: 'Open', save: 'Save', undo: 'Undo', redo: 'Redo', clear: 'Clear', cleared: 'The field is empty. Undo brings the circuit back.',
+    blocks: 'Blocks', hand: 'Use', erase: 'Remove', stone: 'Stone', glass: 'Glass', dust: 'Redstone dust', torch: 'Redstone torch', repeater: 'Repeater', comparator: 'Comparator', lever: 'Lever', button: 'Stone button', woodButton: 'Wooden button',
+    lamp: 'Redstone lamp', rblock: 'Block of redstone', barrel: 'Barrel', observer: 'Observer', target: 'Target', air: 'Empty spot', turn: 'Turn (R)', toWay: 'points {way}', standing: 'stands on the floor', hanging: 'hangs on the block: {way}',
+    ways: 'north,east,south,west,up,down', layer: 'Layer {n} of {of}', upLabel: 'Layer up', downLabel: 'Layer down', zoomInLabel: 'Zoom in', zoomOutLabel: 'Zoom out', fit: 'Fit', spin: 'Turn view',
+    needsWall: 'There is no block to hang on here. Place a block first, or choose another side with Turn.', needsFloor: 'Nothing can stand here. Replace the block in the layer below first.', propped: 'A stone was placed underneath, because this has to stand on something.', broke: 'Something attached to it broke as well: {n}. Undo brings it back.',
+    signal: 'Signal', name: 'Name', track: 'Show in the timing diagram', needed: 'Blocks needed',
+    startTitle: 'Click a block', startText: 'This shows how strong the signal is, and why. Click a lever to switch it.', emptyText: 'There is nothing here.',
+    dustOn: 'Signal strength {p} of 15.', dustOff: 'No signal.', pointsTo: 'Points to: {to}. Only blocks in that direction and the block underneath get power.', dustDot: 'This is a dot: only the block underneath gets power.',
+    hard: 'Strongly powered ({p}). Dust next to it gets power from it too.', soft: 'Weakly powered ({p}), by dust alone. Lamps, torches and repeaters next to it respond, other dust does not.', unpowered: 'Gets no power.', barrelText: 'A comparator reads signal {p} here.',
+    torchOn: 'On: the block it is attached to gets no power.', torchOff: 'Off: the block it is attached to gets power, or it switches in 1 tick.', torchBurnt: 'Burnt out: it went off eight times within 3 seconds. A change next to it can switch it on again later.',
+    repeaterText: 'Delay {d} (= {s} seconds). Click it with Use to change it.', isLocked: 'Locked by a repeater or comparator at its side.', isOn: 'On.', isOff: 'Off.',
+    compares: 'Compares: lets the signal from the back through if neither side is stronger.', subtracts: 'Subtracts: signal from the back minus the strongest side.', comparatorText: 'Back {a}, side {b}, output {out}.',
+    lampOn: 'On. Gets power from: {from}.', buttonText: 'Stays pressed for {d} ticks ({s} seconds).', observerText: 'Watches {to}. Gives 1 tick of signal at the other end when that block changes.', inertText: 'This block takes up space, but the simulator does not make it do anything.',
+    rblockText: 'Always gives signal 15.', glassText: 'Does not conduct and does not cut dust. A signal can climb onto it, but does not come down from it.',
+    play: 'Play', pause: 'Pause', step: '1 tick', speed: 'Speed', speedGame: '{n} ticks/s (game)', speedOther: '{n} ticks/s', tick: 'Tick {n} ({s} s)', table: 'Truth table', scopeEmpty: 'Place a lever, button or lamp to see its signal over time.', more: '{n} more',
+    lampShort: 'Lamp ', buttonShort: 'Button ', planLabel: 'Building field, layer {layer}, {n} blocks. Arrow keys move, Enter places or uses, Delete removes.', isoLabel: 'The circuit seen from the corner', scopeLabel: 'Timing diagram with {n} signals',
+    opened: '{name} is open.', openedOdd: '{name} is open. {n} blocks do nothing here: {list}.', bad: '{name} is not a circuit that this program can read.', tooBig: '{name} is too big (at most 256 blocks per side).',
+    saveTitle: 'Save circuit', saveJson: 'For this simulator (.json)', saveJsonText: 'To continue later, including the names.', saveSchem: 'For Minecraft (.schem)', saveSchemText: 'To paste into your world with WorldEdit or Litematica.',
+    tableIntro: 'Every position of the levers, calculated until the circuit is quiet. 1 is on, 0 is off.', tablePast: 'This circuit has a memory: in the marked rows the result depends on what happened before.', tableNone: 'Place at least one lever and one lamp. The table tries every position of the levers and looks at the lamps.', tableMany: 'There are {n} levers. The table works for up to 6 levers (64 rows).',
+    noteHead: 'Quiet after (ticks)', rowBusy: 'never gets quiet', rowPast: 'depends on the past', rowTicks: '{n}', tableSave: 'Save as CSV', tableFile: 'truth-table.csv',
+    controlsTitle: 'Controls',
+    controls: ['Choose a block on the left and click the field. Dragging lays a row of stone, glass or dust.', 'Right-click removes. R turns the chosen block.', 'Use: click a lever, button, repeater, comparator, barrel or loose dust. Dragging moves the field.', 'Scrolling zooms. Page Up and Page Down change the layer. The layer below shines through.', 'Space plays and pauses, the full stop key does 1 tick, Ctrl+Z undoes.', 'With the keyboard: arrow keys, Enter and Delete on the field.'],
+    limitsTitle: 'Keep in mind',
+    limits: ['The rules are those of Minecraft Java Edition. Bedrock differs in places.', 'There are no pistons, hoppers, doors, rails or other moving parts. In an opened file they stay in place, but do nothing.', 'The simulator calculates in redstone ticks of 0.1 second. Tricks with half ticks (0-tick, 1 game tick) are not right.', 'In the game the order of updates can depend on the place in the world. Such circuits can behave differently there.', 'A target takes part here as a block that pulls dust towards it, without arrows.', 'The truth table recognises memory by trying the positions in two orders. A memory that happens to give the same result both times goes unnoticed.', 'There is a stone floor under layer 1.', 'This program has not been compared side by side with a real Minecraft world.'],
+    sourcesTitle: 'Sources', sourcesText: 'The rules come from:', mojang: 'Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. The drawings were made for this program.',
+    networkSealed: 'Your circuits stay on your own computer.', ex_not: 'NOT: invert', ex_or: 'OR: at least one', ex_and: 'AND: both', ex_xor: 'XOR: exactly one', ex_lock: 'Combination lock with 4 levers', ex_latch: 'Memory with two buttons', ex_hold: 'Hold with a repeater', ex_clock: 'Clock', ex_subtract: 'Subtract: 12 minus 5', ex_observer: 'Observer', ex_glass: 'Up along glass', ex_burnout: 'Torch burnout',
+    ex_not_text: 'The torch goes off as soon as its block gets power. Switch lever A.', ex_or_text: 'The repeater lets the signal through in one direction only.', ex_and_text: 'Two torches in layer 2 invert A and B. The torch on the side only lights when both are off.', ex_xor_text: 'Switch levers A and B: the lamp lights when exactly one of them is on.', ex_lock_text: 'The lamp only lights with A on, B off, C on and D on.', ex_latch_text: 'Each button switches the lamps, and they stay that way.', ex_hold_text: 'As long as B is on, the lamp remembers the position of A.', ex_clock_text: 'The lamp blinks by itself. The lever stops the clock.', ex_subtract_text: 'Two barrels give signal 12 and 5. Click a barrel to change its signal.', ex_observer_text: 'The observer sees lamp 1 change, when it goes on and when it goes off. The repeater makes the short pulse longer.', ex_glass_text: 'The signal climbs along glass to layer 4. Going down would not work this way.', ex_burnout_text: 'The torch switches itself off and burns out after eight times. Look at the timing diagram.',
+  },
+};
+</script>
+<script>
+'use strict';
+// Draws blocks in units of 1/16 block, seen from above (Art.top) and from the corner (Art.iso). All own drawings.
+const Art = {
+  dust(p) { const a = p ? [118, 14, 8] : [74, 12, 9], b = [255, 58, 30], f = p / 15; return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * f))})`; },
+  COLORS: { stone: '#8c9097', glass: '#bfe3ec', lamp: '#6d4526', lampOn: '#ffcf5c', target: '#ece4dc', barrel: '#9c7442', rblock: '#b3190c', observer: '#5d6066', inert: '#7f6f8f' },
+  // Own colour for wool, concrete and the like from an opened file.
+  tint(c) {
+    const m = c.n && /(?:^|:)(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black)_/.exec(c.n);
+    return m ? { white: '#d9dcdc', orange: '#d9792b', magenta: '#a94fa1', light_blue: '#5fa9cf', yellow: '#dcb63a', lime: '#7bb53a', pink: '#dc8fa8', gray: '#565b60', light_gray: '#989a96', cyan: '#2f8b92', purple: '#71419b', blue: '#3f4b9a', brown: '#755034', green: '#58702e', red: '#99352f', black: '#2f2f35' }[m[1]] : null;
+  },
+  solidColor(c) { return Art.tint(c) || (c.t === 'lamp' && c.on ? Art.COLORS.lampOn : Art.COLORS[c.t]); },
+  // Turns the drawing so that north (up) becomes direction d.
+  turn(g, d, draw) { g.save(); g.translate(8, 8); g.rotate(d * Math.PI / 2); g.translate(-8, -8); draw(); g.restore(); },
+  top(g, c, x, y, size, showNumber) {
+    g.save();
+    g.translate(x, y);
+    g.scale(size / 16, size / 16);
+    const r = (col, a, b, w, h) => { g.fillStyle = col; g.fillRect(a, b, w, h); };
+    const cube = (col) => { r(col, 0, 0, 16, 16); r('#ffffff38', 0, 0, 16, 1); r('#ffffff38', 0, 0, 1, 16); r('#0000003a', 0, 15, 16, 1); r('#0000003a', 15, 0, 1, 16); };
+    const plate = () => { r('#d3d4d4', 1, 1, 14, 14); r('#75777b', 1, 14, 14, 1); r('#75777b', 14, 1, 1, 14); };
+    const knob = (on, a, b) => { r('#3b1410', a - 1, b - 1, 4, 4); r(on ? '#ff4a2b' : '#6b1a12', a, b, 2, 2); if (on) r('#ffd9a8', a, b, 1, 1); };
+    switch (c.t) {
+      case 'stone': cube(Art.solidColor(c)); r('#0000001c', 3, 4, 4, 1); r('#0000001c', 9, 10, 4, 1); r('#ffffff2a', 8, 5, 3, 1); r('#ffffff2a', 3, 11, 3, 1); break;
+      case 'glass': r('#cdebf2a8', 0, 0, 16, 16); g.strokeStyle = '#4f7f8d'; g.strokeRect(.5, .5, 15, 15); r('#ffffffd8', 3, 3, 2, 5); r('#ffffffd8', 5, 3, 2, 2); break;
+      case 'inert': cube(Art.solidColor(c)); g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(4, 4); g.lineTo(12, 12); g.moveTo(12, 4); g.lineTo(4, 12); g.stroke(); break;
+      case 'lamp': cube(c.on ? '#e59a2c' : '#5b3a21'); r(c.on ? '#ffd873' : '#8a5a34', 3, 3, 10, 10); r(c.on ? '#fff6cf' : '#6d4526', 6, 3, 4, 10); r(c.on ? '#fff6cf' : '#6d4526', 3, 6, 10, 4); break;
+      case 'rblock': cube('#b3190c'); r('#e8371f', 3, 3, 4, 4); r('#e8371f', 9, 9, 4, 4); r('#7f0f07', 9, 3, 4, 4); r('#7f0f07', 3, 9, 4, 4); break;
+      case 'target': cube('#ece4dc'); r('#d4402f', 3, 3, 10, 10); r('#ece4dc', 5, 5, 6, 6); r('#d4402f', 7, 7, 2, 2); break;
+      case 'barrel': cube('#9c7442'); r('#6d4d28', 2, 2, 12, 12); r('#b98b52', 3, 3, 10, 10); break;
+      case 'observer':
+        cube('#5d6066');
+        if (c.f > 3) { r('#2c2e33', 4, 4, 8, 8); r(c.on ? '#ff4a2b' : '#8a1a10', 6, 6, 4, 4); } else Art.turn(g, c.f, () => { r('#c9cbcc', 2, 1, 12, 4); r('#24262b', 4, 2, 2, 2); r('#24262b', 10, 2, 2, 2); r('#c9cbcc', 7, 6, 2, 5); r(c.on ? '#ff4a2b' : '#6b1a12', 6, 12, 4, 3); });
+        break;
+      case 'dust': {
+        const col = Art.dust(c.p);
+        if (c.p) { g.shadowColor = '#ff3a1e'; g.shadowBlur = c.p / 15 * size / 5; }
+        c.s.forEach((s, d) => { if (s) Art.turn(g, d, () => { r(col, 6.5, 0, 3, 8); g.shadowBlur = 0; if (s === 2) { r('#fff', 7.25, .5, 1.5, 3); } }); });
+        r(col, 5, 5, 6, 6);
+        g.shadowBlur = 0;
+        break;
+      }
+      case 'torch': {
+        const lit = c.on, head = (a, b) => { if (lit) { g.shadowColor = '#ff5a2a'; g.shadowBlur = size / 4; } r(lit ? '#ff4a2b' : '#5a130c', a - 2.5, b - 2.5, 5, 5); g.shadowBlur = 0; r(lit ? '#ffe0b0' : '#7d2a20', a - 1, b - 1, 2, 2); };
+        if (c.f === undefined) { r('#7a5a35', 6, 6, 5.5, 5.5); head(8, 8); } else Art.turn(g, c.f, () => { r('#7a5a35', 7, 7, 2, 9); head(8, 6.5); });
+        if (c.burnt) { g.strokeStyle = '#000'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(3, 3); g.lineTo(13, 13); g.stroke(); }
+        break;
+      }
+      case 'repeater':
+        plate();
+        Art.turn(g, OPP[c.f], () => {
+          r(c.on ? '#ff4a2b' : '#7c1c13', 7, 3, 2, 11);
+          knob(c.on, 7, 3);
+          if (c.locked) { r('#2b2d31', 2, 5 + c.delay * 2, 12, 2); } else knob(c.on, 7, 5 + c.delay * 2);
+        });
+        break;
+      case 'comparator':
+        plate();
+        Art.turn(g, OPP[c.f], () => { r(c.out ? '#ff4a2b' : '#7c1c13', 7, 4, 2, 7); r(c.out ? '#ff4a2b' : '#7c1c13', 4, 9, 8, 2); knob(c.out > 0, 4, 11); knob(c.out > 0, 10, 11); knob(c.sub, 7, 3); });
+        break;
+      case 'lever': {
+        const at = c.f === undefined || c.f === 5 ? 0 : c.f;
+        Art.turn(g, at, () => { const y0 = c.f === undefined ? 4 : 12; r('#6d7075', 5, y0, 6, c.f === undefined ? 8 : 4); r('#7a5a35', 7, c.on ? 2 : 8, 2, 6); r(c.on ? '#ff4a2b' : '#4b3722', 6, c.on ? 1 : 12, 4, 3); });
+        break;
+      }
+      case 'button': {
+        const col = c.wood ? '#a57b48' : '#7d8087', at = c.f === undefined || c.f === 5 ? 0 : c.f;
+        Art.turn(g, at, () => { const y0 = c.f === undefined ? 6 : 12, h = c.on ? 3 : 4; r('#0000005c', 4, y0 + 1, 9, 4); r(col, 4, y0, 8, h); r(c.on ? '#ff4a2b' : '#ffffff55', 4, y0, 8, 1); });
+        break;
+      }
+    }
+    const n = c.t === 'dust' ? c.p : c.t === 'comparator' ? c.out : c.t === 'barrel' ? c.level : null;
+    if (showNumber && n !== null && (n || c.t !== 'dust')) {
+      g.font = "800 7px 'Segoe UI', system-ui, sans-serif";
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.lineWidth = 2;
+      g.lineJoin = 'round';
+      g.strokeStyle = '#1b0503';
+      g.strokeText(n, 8, 8.5);
+      g.fillStyle = '#fff';
+      g.fillText(n, 8, 8.5);
+    }
+    g.restore();
+  },
+  // The whole circuit from the corner. spin 0 to 3 turns the view.
+  iso(g, world, width, height, spin, current) {
+    g.clearRect(0, 0, width, height);
+    if (!world.cells.size) return;
+    const R = [([x, z]) => [x, z], ([x, z]) => [-z, x], ([x, z]) => [-x, -z], ([x, z]) => [z, -x]][spin];
+    const list = [];
+    let a = [Infinity, Infinity], b = [-Infinity, -Infinity];
+    for (const [k, c] of world.cells) {
+      const [x, y, z] = world.pos(k), [u, v] = R([x, z]), sx = u - v, sy = (u + v) / 2 - y;
+      list.push([u, y, v, c]);
+      a = [Math.min(a[0], sx - 1), Math.min(a[1], sy - 1.3)];
+      b = [Math.max(b[0], sx + 1), Math.max(b[1], sy + 1)];
+    }
+    list.sort((p, q) => p[0] + p[2] + p[1] - q[0] - q[2] - q[1] || p[1] - q[1]);
+    const s = Math.min((width - 16) / (b[0] - a[0]), (height - 16) / (b[1] - a[1]), 26);
+    g.save();
+    g.translate(width / 2 - (a[0] + b[0]) / 2 * s, height / 2 - (a[1] + b[1]) / 2 * s);
+    // A point in the block: u and v over the floor, h up.
+    const at = (u, h, v) => [(u - v) * s, ((u + v) / 2 - h) * s];
+    const face = (col, ...pts) => { g.fillStyle = col; g.beginPath(); pts.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...at(...p))); g.closePath(); g.fill(); };
+    const box = (col, u, h, v, w, t, d) => { // smallest corner and size
+      face(col, [u, h + t, v], [u + w, h + t, v], [u + w, h + t, v + d], [u, h + t, v + d]);
+      for (const [shade, q] of [['#0000003d', [[u, h, v + d], [u + w, h, v + d], [u + w, h + t, v + d], [u, h + t, v + d]]], ['#00000070', [[u + w, h, v], [u + w, h, v + d], [u + w, h + t, v + d], [u + w, h + t, v]]]]) { face(col, ...q); face(shade, ...q); }
+    };
+    for (const [cu, y, cv, c] of list) {
+      const u = cu - .5, v = cv - .5;
+      g.globalAlpha = current !== null && y > current ? .55 : 1;
+      if (BLOCKS[c.t].solid || ['rblock', 'observer', 'inert'].includes(c.t)) box(Art.solidColor(c), u, y, v, 1, 1, 1);
+      else if (c.t === 'glass') { g.globalAlpha *= .45; box(Art.solidColor(c), u, y, v, 1, 1, 1); }
+      else if (c.t === 'dust') {
+        const col = Art.dust(c.p);
+        box(col, u + .35, y, v + .35, .3, .04, .3);
+        c.s.forEach((side, d) => {
+          if (!side) return;
+          const [du, dv] = R([DX[d], DZ[d]]);
+          face(col, ...[[-1, 0], [1, 0], [1, 1], [-1, 1]].map(([w, l]) => [cu + du * l * .5 + dv * w * .1, y + .03, cv + dv * l * .5 + du * w * .1]));
+        });
+      } else if (DIODE[c.t]) {
+        const on = c.on || c.out > 0, [du, dv] = R([DX[OPP[c.f]], DZ[OPP[c.f]]]), red = on ? '#ff4a2b' : '#7c1c13';
+        box('#cfd0d0', u + .04, y, v + .04, .92, .13, .92);
+        face(red, ...[[-.08, -.35], [.08, -.35], [.08, .2], [-.08, .2]].map(([w, l]) => [cu + du * l + dv * w, y + .14, cv + dv * l + du * w]));
+        box(red, cu + du * .32 - .08, y + .13, cv + dv * .32 - .08, .16, .3, .16);
+      } else if (c.t === 'torch' || c.t === 'lever' || c.t === 'button') {
+        const wall = c.f !== undefined && c.f < 4, [du, dv] = wall ? R([DX[OPP[c.f]], DZ[OPP[c.f]]]) : [0, 0], h = wall ? .25 : 0, pu = cu + du * .36, pv = cv + dv * .36;
+        if (c.t === 'torch') { box('#7a5a35', pu - .07, y + h, pv - .07, .14, .5, .14); box(c.on ? '#ff5a35' : '#5a130c', pu - .11, y + h + .45, pv - .11, .22, .2, .22); }
+        else if (c.t === 'lever') { box('#6d7075', pu - .18, y + h, pv - .18, .36, .18, .36); box(c.on ? '#ff5a35' : '#7a5a35', pu - .06, y + h + .18, pv - .06, .12, .45, .12); }
+        else box(c.on ? '#ff5a35' : c.wood ? '#a57b48' : '#7d8087', pu - .2, y + h, pv - .2, .4, .12, .4);
+      }
+    }
+    g.restore();
+  },
+};
+</script>
+<script>
+'use strict';
+// The screen. engine.js calculates, art.js draws, kit.js has the shared parts.
+const ITEMS = [
+  ['hand'], ['erase'], ['stone', { t: 'stone' }], ['glass', { t: 'glass' }], ['dust', { t: 'dust' }], ['torch', { t: 'torch' }], ['repeater', { t: 'repeater' }], ['comparator', { t: 'comparator' }],
+  ['lever', { t: 'lever' }], ['button', { t: 'button' }], ['woodButton', { t: 'button', wood: true }], ['lamp', { t: 'lamp' }], ['rblock', { t: 'rblock' }], ['barrel', { t: 'barrel', level: 8 }], ['observer', { t: 'observer' }], ['target', { t: 'target' }],
+];
+const HANGS = ['torch', 'lever', 'button'], SIZE = [32, 8, 24], SPEEDS = [1, 2, 5, 10, 20], NONE = '';
+let world = new World(...SIZE), item = 'hand', layer = 0, playing = true, speed = recall('speed', 10), spin = 0;
+let turned = 1, hang = -1; // turned: way a repeater points; hang: -1 stands on the floor, 0 to 3 hangs and points that way
+let view = null, cursor = null, hover = null, undone = [], done = [], message = null, tracked = new Set(), history = [], quiet = 0, dirty = 2, tableRows = null, odd = {};
+
+// ---------- names ----------
+const nameOf = (c) => (c.t === 'button' && c.wood ? t('woodButton') : c.t === 'inert' || c.n ? c.n.replace(/^minecraft:|\[.*$/g, '').replaceAll('_', ' ') : t(c.t));
+let labels = new Map();
+function relabel() {
+  labels = new Map();
+  let a = 0, b = 0, q = 0;
+  for (const k of world.find('lever', 'button', 'lamp')) {
+    const c = world.at(k);
+    labels.set(k, c.label || (c.t === 'lamp' ? `${t('lampShort')}${++q}` : c.t === 'lever' ? (a < 26 ? String.fromCharCode(65 + a++) : `A${++a}`) : `${t('buttonShort')}${++b}`));
+  }
+  for (const [k, c] of world.cells) if (!labels.has(k) && c.label) labels.set(k, c.label);
+}
+const labelOf = (k) => { if (labels.has(k)) return labels.get(k); const [x, y, z] = world.pos(k); return `${nameOf(world.at(k))} ${x},${z}${y ? `,${y}` : ''}`; };
+const say = (...m) => { message = m[0] ? m : null; $('status').textContent = message ? t(...message) : ''; };
+
+// ---------- changing the circuit ----------
+function snapshot() { done.push(world.clone()); if (done.length > 40) done.shift(); undone = []; }
+function restore(from, to) {
+  if (!from.length) return;
+  to.push(world.clone());
+  world = from.pop();
+  layer = Math.min(layer, world.h - 1);
+  edited(true);
+}
+function edited(fresh) {
+  for (const k of tracked) if (!world.at(k)) tracked.delete(k);
+  if (cursor && !world.inside(...cursor)) cursor = null;
+  if (fresh) history = [];
+  relabel();
+  record();
+  autosave();
+  refresh();
+}
+let saving = null;
+const autosave = () => { clearTimeout(saving); saving = setTimeout(() => remember('circuit', Format.toJson(world)), 400); };
+function start0(size, cells, notice) {
+  snapshot();
+  const [w, h, d] = size.map((n, i) => Math.min(Format.MAX, Math.max(SIZE[i], n + (i === 1 ? 2 : 6))));
+  const dx = Math.floor((w - size[0]) / 2), dz = Math.floor((d - size[2]) / 2);
+  world = new World(w, h, d).load(cells.map(([x, y, z, c]) => [x + dx, y, z + dz, c]));
+  tracked = new Set();
+  layer = 0;
+  cursor = null;
+  item = 'hand';
+  fit();
+  edited(true);
+  say(...notice);
+}
+// What the chosen block looks like when placed now.
+function chosen() {
+  const c = ITEMS.find(([id]) => id === item)[1];
+  if (!c) return null;
+  const n = { ...c };
+  if (DIODE[n.t] || n.t === 'observer') n.f = OPP[turned]; else if (HANGS.includes(n.t) && hang >= 0) n.f = hang;
+  return World.fresh(n);
+}
+const alike = (a, b) => a && a.t === b.t && a.f === b.f && !!a.wood === !!b.wood;
+function place(x, y, z, drag) {
+  const c = chosen(), old = world.get(x, y, z);
+  if (!world.inside(x, y, z) || !c) return;
+  if (alike(old, c)) { if (!drag) use(x, y, z); return; }
+  let prop = false;
+  if (!world.supported(x, y, z, c)) {
+    if (c.f !== undefined && HANGS.includes(c.t)) return say('needsWall');
+    if (world.get(x, y - 1, z)) return say('needsFloor');
+    prop = true;
+  }
+  if (!drag) snapshot();
+  if (prop) world.set(x, y - 1, z, { t: 'stone' });
+  world.set(x, y, z, c);
+  say(prop ? 'propped' : NONE);
+  edited();
+}
+function erase(x, y, z, drag) {
+  if (!world.at(world.key(x, y, z)) || !world.inside(x, y, z)) return;
+  if (!drag) snapshot();
+  const broke = world.set(x, y, z, null).length;
+  say(broke ? 'broke' : NONE, { n: broke });
+  edited();
+}
+function use(x, y, z) {
+  if (world.use(x, y, z)) { say(NONE); record(); autosave(); refresh(); }
+}
+function act(x, z, drag, wipe) {
+  cursor = [x, layer, z];
+  if (wipe || item === 'erase') erase(x, layer, z, drag);
+  else if (item === 'hand') { if (!drag) use(x, layer, z); } else place(x, layer, z, drag);
+  refresh();
+}
+function rotate() {
+  if (HANGS.includes(ITEMS.find(([id]) => id === item)[1]?.t)) hang = hang === 3 ? -1 : hang + 1;
+  else turned = item === 'observer' ? (turned + 1) % 6 : (turned + 1) % 4;
+  refresh();
+}
+function choose(id) { item = id; if (id !== 'observer' && turned > 3) turned = 1; refresh(); }
+
+// ---------- time ----------
+const traced = () => [...new Set([...world.find('lever', 'button'), ...world.find('lamp'), ...[...tracked].sort((a, b) => a - b)])];
+function record() {
+  const last = history.at(-1), values = new Map(traced().map((k) => [k, world.level(k)]));
+  if (last?.tick === world.tick) last.values = values; else history.push({ tick: world.tick, values });
+  if (history.length > 1200) history.shift();
+  quiet = 0;
+}
+function advance() {
+  const busy = world.step();
+  // Nothing happens: the clock goes on, but the diagram waits.
+  if (busy || world.pending.size) record(); else if (quiet++ < 4) { const q = quiet; record(); quiet = q; }
+  if (busy || world.pending.size || quiet < 5) refresh(); else dirty ||= 1; // at rest only the clock changes
+}
+let due = 0;
+function frame(now) {
+  if (playing) {
+    if (now - due > 1000) due = now;
+    for (let i = 0; now >= due && i < 5; i++) { advance(); due += 1000 / speed; }
+  }
+  if (dirty) { const all = dirty === 2; dirty = 0; if (all) paint(); else { paintPlan(); paintTick(); } }
+  requestAnimationFrame(frame);
+}
+const refresh = () => { dirty = 2; };
+
+// ---------- the field ----------
+const plan = $('plan');
+function canvas(c) {
+  const w = c.clientWidth, h = c.clientHeight, r = devicePixelRatio || 1;
+  if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); }
+  const g = c.getContext('2d');
+  g.setTransform(r, 0, 0, r, 0, 0);
+  g.clearRect(0, 0, w, h);
+  return [g, w, h];
+}
+function fit() {
+  const w = plan.clientWidth, h = plan.clientHeight, at = [...world.cells.keys()].map((k) => world.pos(k));
+  const xs = at.map((p) => p[0]), zs = at.map((p) => p[2]), least = (l, d) => l.reduce((a, b) => Math.min(a, b), d), most = (l, d) => l.reduce((a, b) => Math.max(a, b), d);
+  const [x0, x1, z0, z1] = at.length ? [least(xs, 1e9) - 1, most(xs, 0) + 2, least(zs, 1e9) - 1, most(zs, 0) + 2] : [world.w / 2 - 8, world.w / 2 + 8, world.d / 2 - 5, world.d / 2 + 5];
+  const size = Math.max(4, Math.min(64, Math.floor(Math.min(w / (x1 - x0), (h - 90) / (z1 - z0)))));
+  view = { size, x: w / 2 - (x0 + x1) / 2 * size, y: h / 2 - (z0 + z1) / 2 * size };
+  refresh();
+}
+function zoom(factor, px = plan.clientWidth / 2, py = plan.clientHeight / 2) {
+  const size = Math.max(4, Math.min(96, view.size * factor)), f = size / view.size;
+  view = { size, x: px - (px - view.x) * f, y: py - (py - view.y) * f };
+  refresh();
+}
+const shown = (c, x, y, z) => (c.t === 'repeater' ? { ...c, locked: world.locked(x, y, z, c) } : c);
+function paintPlan() {
+  const [g, w, h] = canvas(plan), css = getComputedStyle(document.documentElement), S = view.size;
+  const px = (x) => Math.round(view.x + x * S), py = (z) => Math.round(view.y + z * S);
+  g.fillStyle = css.getPropertyValue('--wall');
+  g.fillRect(0, 0, w, h);
+  g.fillStyle = css.getPropertyValue('--floor');
+  g.fillRect(px(0), py(0), px(world.w) - px(0), py(world.d) - py(0));
+  const x0 = Math.max(0, Math.floor(-view.x / S)), x1 = Math.min(world.w, Math.ceil((w - view.x) / S)), z0 = Math.max(0, Math.floor(-view.y / S)), z1 = Math.min(world.d, Math.ceil((h - view.y) / S));
+  if (S >= 9) {
+    g.fillStyle = css.getPropertyValue('--line');
+    for (let x = x0; x <= x1; x++) g.fillRect(px(x), py(z0), 1, py(z1) - py(z0));
+    for (let z = z0; z <= z1; z++) g.fillRect(px(x0), py(z), px(x1) - px(x0), 1);
+  }
+  for (const y of [layer - 1, layer]) {
+    if (y < 0) continue;
+    g.globalAlpha = y < layer ? .38 : 1;
+    for (let z = z0; z < z1; z++) for (let x = x0; x < x1; x++) { const c = world.get(x, y, z); if (c) Art.top(g, shown(c, x, y, z), px(x), py(z), px(x + 1) - px(x), S >= 24 && y === layer); }
+  }
+  g.globalAlpha = 1;
+  if (S >= 20) {
+    g.font = `700 ${Math.min(14, S * .3)}px 'Segoe UI', system-ui, sans-serif`;
+    g.textAlign = 'left';
+    g.textBaseline = 'top';
+    for (const [k, name] of labels) {
+      const [x, y, z] = world.pos(k);
+      if (y !== layer) continue;
+      const tw = g.measureText(name).width + 6, th = Math.min(17, S * .42);
+      g.fillStyle = '#22242ae0'; g.fillRect(px(x), py(z), tw, th);
+      g.fillStyle = '#fff'; g.fillText(name, px(x) + 3, py(z) + 1);
+    }
+  }
+  const c = hover && item !== 'hand' ? chosen() : null;
+  if (c && !world.get(hover[0], layer, hover[1])) { g.globalAlpha = .6; Art.top(g, c.t === 'dust' ? { ...c, s: [1, 1, 1, 1] } : c, px(hover[0]), py(hover[1]), S, false); g.globalAlpha = 1; }
+  const frameAt = (x, z, color, width) => { g.strokeStyle = '#000'; g.lineWidth = width + 2; g.strokeRect(px(x), py(z), S, S); g.strokeStyle = color; g.lineWidth = width; g.strokeRect(px(x), py(z), S, S); };
+  if (hover) frameAt(hover[0], hover[1], '#fff', 1);
+  if (cursor && cursor[1] === layer) frameAt(cursor[0], cursor[2], '#ffcf5c', 3);
+  plan.setAttribute('aria-label', t('planLabel', { layer: layer + 1, n: world.cells.size }));
+}
+
+const cellAt = (e) => { const b = plan.getBoundingClientRect(), x = Math.floor((e.clientX - b.left - view.x) / view.size), z = Math.floor((e.clientY - b.top - view.y) / view.size); return world.inside(x, layer, z) ? [x, z] : null; };
+const touches = new Map();
+let press = null, pinch = null;
+plan.addEventListener('pointerdown', (e) => {
+  plan.setPointerCapture(e.pointerId);
+  touches.set(e.pointerId, [e.clientX, e.clientY]);
+  if (touches.size === 2) { press = null; pinch = null; return; }
+  const cell = cellAt(e);
+  if (e.button === 1) e.preventDefault();
+  press = { x: e.clientX, y: e.clientY, cell, button: e.button, moved: false, pan: e.button === 1 || !cell || (item === 'hand' && e.button === 0), last: cell?.join() };
+  if (!press.pan && cell && e.pointerType !== 'touch') { press.placed = true; act(...cell, false, e.button === 2); }
+});
+plan.addEventListener('pointermove', (e) => {
+  hover = e.pointerType === 'touch' ? null : cellAt(e);
+  const before = touches.get(e.pointerId);
+  dirty ||= 1;
+  if (!before) return;
+  touches.set(e.pointerId, [e.clientX, e.clientY]);
+  if (touches.size === 2) {
+    const [a, b] = [...touches.values()], box = plan.getBoundingClientRect(), now = { x: (a[0] + b[0]) / 2 - box.left, y: (a[1] + b[1]) / 2 - box.top, d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1 };
+    if (pinch) { view.x += now.x - pinch.x; view.y += now.y - pinch.y; zoom(now.d / pinch.d, now.x, now.y); }
+    pinch = now;
+    return;
+  }
+  if (!press) return;
+  if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 5) press.moved = true;
+  if (press.pan) { if (press.moved) { view.x += e.clientX - before[0]; view.y += e.clientY - before[1]; } return; }
+  const cell = cellAt(e);
+  if (!cell || !press.moved || cell.join() === press.last) return;
+  // Dragging draws a line, but only with blocks that you use in rows.
+  if (!(press.button === 2 || ['erase', 'stone', 'glass', 'dust'].includes(item))) return;
+  if (!press.placed && press.cell) { act(...press.cell, false, false); press.placed = true; }
+  press.last = cell.join();
+  act(...cell, true, press.button === 2);
+});
+const release = (e) => {
+  const lone = touches.size === 1;
+  touches.delete(e.pointerId);
+  pinch = null;
+  if (press && lone && e.type === 'pointerup' && !press.moved && !press.placed && press.cell && press.button !== 1) act(...press.cell, false, press.button === 2);
+  press = null;
+};
+plan.addEventListener('pointerup', release);
+plan.addEventListener('pointercancel', release);
+plan.addEventListener('pointerleave', () => { hover = null; dirty ||= 1; });
+plan.addEventListener('contextmenu', (e) => e.preventDefault());
+plan.addEventListener('wheel', (e) => { e.preventDefault(); const b = plan.getBoundingClientRect(); zoom(2 ** (-Math.sign(e.deltaY) * .25), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+plan.addEventListener('keydown', (e) => {
+  const way = ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'].indexOf(e.key);
+  if (way >= 0) {
+    const [x, , z] = cursor || [Math.floor(world.w / 2), layer, Math.floor(world.d / 2)], n = cursor ? [x + DX[way], z + DZ[way]] : [x, z];
+    if (world.inside(n[0], layer, n[1])) cursor = [n[0], layer, n[1]];
+    const px = view.x + cursor[0] * view.size, py = view.y + cursor[2] * view.size; // keep it in sight
+    view.x += Math.max(0, 10 - px) - Math.max(0, px + view.size + 10 - plan.clientWidth);
+    view.y += Math.max(0, 10 - py) - Math.max(0, py + view.size + 10 - plan.clientHeight);
+  } else if (e.key === 'Enter' && cursor) act(cursor[0], cursor[2]);
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && cursor) act(cursor[0], cursor[2], false, true);
+  else return;
+  e.preventDefault();
+  refresh();
+});
+addEventListener('keydown', (e) => {
+  if (e.target.matches('input, select, textarea') || document.querySelector('dialog[open]') || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (e.ctrlKey || e.metaKey) { if (k === 'z') { if (e.shiftKey) restore(undone, done); else restore(done, undone); } else if (k === 'y') restore(undone, done); else return; } else if (k === ' ' && !e.target.matches('button, summary')) $('play').click();
+  else if (k === '.') $('step').click();
+  else if (k === 'r') rotate();
+  else if (k === 'pageup') toLayer(layer + 1);
+  else if (k === 'pagedown') toLayer(layer - 1);
+  else return;
+  e.preventDefault();
+});
+function toLayer(n) { layer = Math.max(0, Math.min(world.h - 1, n)); if (cursor) cursor = [cursor[0], layer, cursor[2]]; refresh(); }
+
+// ---------- panels ----------
+function buildSlots() {
+  $('slots').setAttribute('aria-label', t('blocks'));
+  $('slots').replaceChildren(...ITEMS.map(([id, c]) => {
+    const pic = el('canvas', { width: 64, height: 64 }), g = pic.getContext('2d');
+    if (c) Art.top(g, { ...World.fresh({ ...c, ...((DIODE[c.t] || c.t === 'observer') && { f: 3 }) }), ...(c.t === 'dust' && { p: 13 }) }, 0, 0, 64, false);
+    else {
+      g.lineWidth = 6; g.strokeStyle = '#232428'; g.fillStyle = '#fff'; g.lineJoin = 'round';
+      g.beginPath();
+      if (id === 'hand') { [[16, 8], [16, 50], [27, 41], [35, 58], [44, 53], [36, 37], [50, 36]].forEach((p) => g.lineTo(...p)); g.closePath(); } else { g.translate(32, 32); g.rotate(Math.PI / 4); g.fillStyle = '#e79a92'; g.rect(-12, -24, 24, 48); }
+      g.stroke(); g.fill();
+      if (id === 'erase') { g.fillStyle = '#f7f7f4'; g.fillRect(-12, -24, 24, 28); }
+    }
+    const b = el('button', { type: 'button', className: 'slot', title: t(id) }, pic);
+    b.dataset.item = id;
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-label', t(id));
+    b.onclick = () => choose(id);
+    b.onkeydown = (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      choose(ITEMS[(ITEMS.findIndex(([i]) => i === id) + step + ITEMS.length) % ITEMS.length][0]);
+      paintPanels();
+      document.querySelector('.slot[aria-checked=true]').focus();
+    };
+    return b;
+  }));
+}
+function explain([x, y, z]) {
+  const c = world.get(x, y, z), way = (d) => t('ways').split(',')[d];
+  if (!c) return t('emptyText');
+  const from = () => [0, 1, 2, 3, 4, 5].filter((d) => world.signal(x + DX[d], y + DY[d], z + DZ[d], d) > 0).map(way).join(', ');
+  switch (c.t) {
+    case 'dust': {
+      const to = c.s.map((s, d) => s && way(d)).filter(Boolean).join(', ');
+      return `${t(c.p ? 'dustOn' : 'dustOff', { p: c.p })}\n${to ? t('pointsTo', { to }) : t('dustDot')}`;
+    }
+    case 'stone': case 'target': case 'barrel': {
+      const all = world.carried(x, y, z), hard = world.carried(x, y, z, false);
+      return `${c.t === 'barrel' ? `${t('barrelText', { p: c.level })}\n` : ''}${hard ? t('hard', { p: hard }) : all ? t('soft', { p: all }) : t('unpowered')}`;
+    }
+    case 'torch': return t(c.burnt ? 'torchBurnt' : c.on ? 'torchOn' : 'torchOff');
+    case 'repeater': return `${t('repeaterText', { d: c.delay, s: num(c.delay / 10, 1) })}\n${t(world.locked(x, y, z, c) ? 'isLocked' : c.on ? 'isOn' : 'isOff')}`;
+    case 'comparator': return `${t(c.sub ? 'subtracts' : 'compares')}\n${t('comparatorText', { a: world.rear(x, y, z, c), b: world.sides(x, y, z, c), out: c.out })}`;
+    case 'lamp': return c.on ? t('lampOn', { from: from() || '-' }) : t('isOff');
+    case 'lever': return t(c.on ? 'isOn' : 'isOff');
+    case 'button': return `${t('buttonText', { d: c.wood ? 15 : 10, s: num(c.wood ? 1.5 : 1, 1) })}\n${t(c.on ? 'isOn' : 'isOff')}`;
+    case 'observer': return `${t('observerText', { to: way(c.f) })}\n${t(c.on ? 'isOn' : 'isOff')}`;
+    case 'inert': return t('inertText');
+    default: return t(`${c.t}Text`);
+  }
+}
+const paintTick = () => { $('tick').textContent = t('tick', { n: num(world.tick), s: num(world.tick / 10, 1) }); };
+let infoFor = null;
+function paintPanels() {
+  for (const b of $('slots').children) { const on = b.dataset.item === item; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; }
+  const kind = ITEMS.find(([id]) => id === item)[1]?.t, ways = t('ways').split(','), turns = DIODE[kind] || kind === 'observer', hangs = HANGS.includes(kind);
+  $('item').textContent = t(item) + (turns ? `, ${t('toWay', { way: ways[turned] })}` : hangs ? `, ${hang < 0 ? t('standing') : t('hanging', { way: ways[OPP[hang]] })}` : '');
+  $('turn').disabled = !turns && !hangs;
+  $('layer').textContent = t('layer', { n: layer + 1, of: world.h });
+  $('up').disabled = layer >= world.h - 1;
+  $('down').disabled = !layer;
+  $('undo').disabled = !done.length;
+  $('redo').disabled = !undone.length;
+  $('clear').disabled = $('save').disabled = !world.cells.size;
+  $('play').textContent = t(playing ? 'pause' : 'play');
+  $('step').disabled = playing;
+  paintTick();
+
+  const c = cursor && world.get(...cursor), k = cursor && world.key(...cursor);
+  $('infoName').textContent = cursor ? (c ? nameOf(c) : t('air')) : t('startTitle');
+  $('infoText').textContent = cursor ? explain(cursor) : t('startText');
+  $('edit').hidden = !c || ['stone', 'glass', 'inert', 'rblock'].includes(c.t);
+  if (c) {
+    $('levelRow').hidden = c.t !== 'barrel';
+    $('levelNow').textContent = c.level;
+    const always = ['lever', 'button', 'lamp'].includes(c.t);
+    $('track').checked = always || tracked.has(k);
+    $('track').disabled = always;
+    if (infoFor !== c) { $('name').value = c.label || ''; $('name').placeholder = labels.get(k) || ''; $('level').value = c.level ?? 0; }
+  }
+  infoFor = c;
+  const count = new Map();
+  for (const x of world.cells.values()) count.set(nameOf(x), (count.get(nameOf(x)) || 0) + 1);
+  const key = [...count].join();
+  if ($('needed').dataset.key !== key) { $('needed').dataset.key = key; $('needed').replaceChildren(...[...count].sort((a, b) => b[1] - a[1]).map(([n, v]) => el('li', {}, el('span', {}, n), el('span', {}, num(v))))); }
+}
+function paintScope() {
+  const [g, w, h] = canvas($('scope')), rows = traced(), left = 92;
+  $('scope').setAttribute('aria-label', t('scopeLabel', { n: rows.length }));
+  g.font = "14px 'Segoe UI', system-ui, sans-serif";
+  g.textBaseline = 'middle';
+  g.fillStyle = '#fff';
+  if (!rows.length) { g.fillText(t('scopeEmpty'), 14, h / 2); return; }
+  const H = Math.max(13, Math.min(30, (h - 18) / rows.length)), fits = Math.floor((h - 18) / H), step = 9, n = Math.floor((w - left - 40) / step), part = history.slice(-n);
+  rows.slice(0, fits).forEach((k, i) => {
+    const y = i * H + 4, base = y + H - 5, tall = H - 9;
+    g.fillStyle = '#fff'; g.fillText(labelOf(k), 8, y + H / 2, left - 14);
+    g.strokeStyle = '#4b4e57'; g.lineWidth = 1; g.beginPath(); g.moveTo(left, base + .5); g.lineTo(left + part.length * step, base + .5); g.stroke();
+    part.forEach((s, j) => { const v = s.values.get(k) || 0; if (v) { g.fillStyle = Art.dust(v); g.fillRect(left + j * step, base - tall * v / 15, step, tall * v / 15); } });
+    const now = world.level(k);
+    g.fillStyle = now ? '#ffcf5c' : '#c3c5cc'; g.fillText(now, left + part.length * step + 8, y + H / 2);
+  });
+  // Every tenth tick, and a dashed line where the diagram waited.
+  part.forEach((s, j) => {
+    const x = left + j * step + .5, jump = j && s.tick - part[j - 1].tick > 1;
+    if (s.tick % 10 === 0) { g.fillStyle = '#ffffff30'; g.fillRect(x, 0, 1, h - 15); g.fillStyle = '#c3c5cc'; g.fillText(s.tick, x + 2, h - 8); }
+    if (jump) { g.strokeStyle = '#ffcf5c'; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h - 15); g.stroke(); g.setLineDash([]); }
+  });
+  if (rows.length > fits) { g.fillStyle = '#ffcf5c'; g.fillText(t('more', { n: rows.length - fits }), 8, h - 8); }
+}
+function paint() {
+  if (!view) fit();
+  paintPlan();
+  const [g, w, h] = canvas($('iso'));
+  Art.iso(g, world, w, h, spin, world.cells.size ? layer : null);
+  $('iso').setAttribute('aria-label', t('isoLabel'));
+  paintPanels();
+  paintScope();
+}
+
+// ---------- truth table ----------
+function showTable() {
+  const inputs = world.find('lever'), outputs = world.find('lamp');
+  tableRows = null;
+  $('tableHead').replaceChildren();
+  $('tableBody').replaceChildren();
+  $('tableSave').hidden = true;
+  if (!inputs.length || !outputs.length) $('tableText').textContent = t('tableNone');
+  else if (inputs.length > 6) $('tableText').textContent = t('tableMany', { n: inputs.length });
+  else {
+    const rows = world.truthTable(inputs, outputs), names = [...inputs, ...outputs].map(labelOf);
+    const note = (r) => (r.busy ? t('rowBusy') : r.past ? t('rowPast') : t('rowTicks', { n: r.ticks }));
+    tableRows = [[...names, t('noteHead')], ...rows.map((r) => [...r.in, ...(r.busy ? outputs.map(() => '?') : r.out.map((v) => +(v > 0))), note(r)])];
+    $('tableText').textContent = t(rows.some((r) => r.past) ? 'tablePast' : 'tableIntro');
+    $('tableHead').replaceChildren(el('tr', {}, ...tableRows[0].map((n) => el('th', { scope: 'col' }, n))));
+    $('tableBody').replaceChildren(...tableRows.slice(1).map((r) => el('tr', {}, ...r.map((v, i) => el('td', { className: i < inputs.length ? 'in' : i === r.length - 1 ? 'note' : v === 1 ? 'on' : '' }, String(v))))));
+    $('tableSave').hidden = false;
+  }
+  $('tableBox').showModal();
+}
+
+// ---------- files ----------
+async function open(file) {
+  try {
+    if (file.size > 30e6) throw new Error('too big');
+    const r = await Format.read(new Uint8Array(await file.arrayBuffer()));
+    odd = r.odd;
+    const names = Object.entries(odd).sort((a, b) => b[1] - a[1]), n = names.reduce((s, [, v]) => s + v, 0);
+    start0(r.size, r.cells, n ? ['openedOdd', { name: file.name, n, list: names.slice(0, 6).map(([id, v]) => `${id.replaceAll('_', ' ')} (${v})`).join(', ') }] : ['opened', { name: file.name }]);
+  } catch (e) { say(e.message === 'too big' ? 'tooBig' : 'bad', { name: file.name }); }
+}
+$('files').onchange = (e) => { const [f] = e.target.files; e.target.value = ''; if (f) open(f); };
+const carries = (e) => e.dataTransfer?.types.includes('Files');
+addEventListener('dragover', (e) => { if (carries(e)) { e.preventDefault(); $('hint').hidden = false; } });
+addEventListener('dragleave', (e) => { if (!e.relatedTarget) $('hint').hidden = true; });
+addEventListener('drop', (e) => { if (!carries(e)) return; e.preventDefault(); $('hint').hidden = true; const [f] = e.dataTransfer.files; if (f) open(f); });
+
+// ---------- buttons ----------
+$('examples').onchange = (e) => {
+  const x = EXAMPLES.find((v) => v.id === e.target.value);
+  e.target.value = '';
+  if (!x) return;
+  const cells = Format.parse(x.map), size = [0, 1, 2].map((a) => Math.max(...cells.map((c) => c[a])) + 1);
+  start0(size, cells, [`ex_${x.id}_text`]);
+  if (x.id !== 'burnout') { world.settle(20); history = []; }
+  if (x.id === 'burnout') world.find('torch').forEach((k) => tracked.add(k));
+  if (x.id === 'subtract') world.find('dust', 'comparator').slice(0, 4).forEach((k) => tracked.add(k));
+  record();
+};
+$('turn').onclick = rotate;
+$('up').onclick = () => toLayer(layer + 1);
+$('down').onclick = () => toLayer(layer - 1);
+$('zoomIn').onclick = () => zoom(1.25);
+$('zoomOut').onclick = () => zoom(.8);
+$('fit').onclick = fit;
+$('undo').onclick = () => restore(done, undone);
+$('redo').onclick = () => restore(undone, done);
+$('spin').onclick = () => { spin = (spin + 1) % 4; refresh(); };
+$('play').onclick = () => { playing = !playing; refresh(); };
+$('step').onclick = () => { if (!playing) { advance(); refresh(); } };
+$('speed').onchange = () => { speed = +$('speed').value; remember('speed', speed); };
+$('table').onclick = showTable;
+$('tableSave').onclick = () => download(t('tableFile'), Kit.toCsv(tableRows, lang));
+$('level').oninput = () => { world.fill(...cursor, +$('level').value); record(); autosave(); refresh(); };
+$('name').oninput = () => { const c = world.get(...cursor), v = $('name').value.trim(); if (v) c.label = v; else delete c.label; relabel(); autosave(); refresh(); };
+$('track').onchange = () => { const k = world.key(...cursor); if ($('track').checked) tracked.add(k); else tracked.delete(k); record(); refresh(); };
+$('save').onclick = () => $('saveBox').showModal();
+$('saveJson').onclick = () => { download('redstone.json', Format.toJson(world), 'application/json'); $('saveBox').close(); };
+$('saveSchem').onclick = async () => { download('redstone.schem', await Format.pipe(Format.schem(world), new CompressionStream('gzip')), 'application/octet-stream'); $('saveBox').close(); };
+
+function render() { // called at the start and after a change of language
+  buildSlots();
+  $('examples').replaceChildren(el('option', { value: '' }, t('pick')), ...EXAMPLES.map((x) => el('option', { value: x.id }, t(`ex_${x.id}`))));
+  $('speed').replaceChildren(...SPEEDS.map((s) => el('option', { value: s }, t(s === 10 ? 'speedGame' : 'speedOther', { n: s }))));
+  $('speed').value = speed;
+  $('controls').replaceChildren(...t0('controls').map((x) => el('li', {}, x)));
+  $('sources').replaceChildren(...SOURCE_LINKS.map(([name, href]) => el('li', {}, el('a', { href, target: '_blank', rel: 'noreferrer' }, name))));
+  for (const id of ['up', 'down', 'zoomIn', 'zoomOut']) { $(id).setAttribute('aria-label', t(`${id}Label`)); $(id).title = t(`${id}Label`); }
+  infoFor = null;
+  relabel();
+  say(...(message || [NONE]));
+  refresh();
+}
+const t0 = (key) => TEXT[lang][key];
+
+try { // the circuit of last time, or the first example
+  const kept = recall('circuit'), j = kept && Format.fromJson(kept);
+  if (j?.cells.length) world = new World(...j.size).load(j.cells);
+  else { const cells = Format.parse(EXAMPLES.find((x) => x.id === 'xor').map); world.load(cells.map(([x, y, z, c]) => [x + 11, y, z + 9, c])); world.settle(20); }
+} catch { world = new World(...SIZE); }
+start();
+$('clear').onclick = () => { snapshot(); world = new World(...SIZE); cursor = null; layer = 0; fit(); edited(true); say('cleared'); };
+record();
+new ResizeObserver(refresh).observe(plan);
+document.fonts?.ready.then(refresh);
+requestAnimationFrame((now) => { due = now; frame(now); });
+</script>
+</body>
+</html>
+<!-- fonts/LICENSE
+Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
