@@ -1,3 +1,2 @@
-- Eerste versie: bouw een redstoneschakeling in lagen en zie per tik wat er gebeurt.
-- Met tijddiagram, waarheidstabel en 12 voorbeelden.
-- Opent .schem en .litematic, en slaat op als .schem om in Minecraft te plakken.
+- Onder Help staat een knop om een probleem of idee te melden. Je ziet de tekst voordat je iets verstuurt.
+- De licentietekst van de lettertypen en bibliotheken zit nu in het bestand.
