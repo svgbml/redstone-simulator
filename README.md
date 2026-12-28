@@ -4,6 +4,10 @@ Bouw een redstoneschakeling van Minecraft in je browser en zie per tik wat er ge
 
 *English: build Minecraft redstone circuits in your browser and watch them tick by tick. Use the English button at the top right.*
 
+<!-- screenshots:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png"><img src="docs/screenshots/overview.png" alt="Een XOR-schakeling met signaalsterktes, het schuine beeld en het tijddiagram" width="1200"></picture>
+<!-- screenshots:end -->
+
 ## Gebruiken
 
 1. Download `Redstone-Simulator.html` bij [Releases](../../releases/latest).
