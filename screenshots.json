@@ -1,0 +1,8 @@
+{
+  "build": "node build.js",
+  "page": "dist/Redstone-Simulator.html",
+  "dark": true,
+  "shots": [
+    { "name": "overview", "alt": "Een XOR-schakeling met signaalsterktes, het schuine beeld en het tijddiagram", "steps": [{ "click": "#play" }] }
+  ]
+}

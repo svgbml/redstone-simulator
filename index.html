@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP -->
+<title>Redstone Simulator</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 data-t="app"></h1>
+  <label class="pick"><span data-t="examples"></span><select id="examples"></select></label>
+  <label class="btn file"><span data-t="open"></span><input type="file" id="files" accept=".json,.schem,.litematic"></label>
+  <button type="button" id="save" data-t="save"></button>
+  <button type="button" id="undo" data-t="undo"></button>
+  <button type="button" id="redo" data-t="redo"></button>
+  <button type="button" id="clear" data-t="clear"></button>
+  <span class="gap"></span>
+  <button type="button" id="help" data-t="help"></button>
+  <button type="button" id="lang"></button>
+</header>
+<div id="update" role="status" hidden>
+  <p id="updateText"></p>
+  <button type="button" id="updateInstall" class="act" data-t="updateInstall"></button>
+  <button type="button" id="updateLater" data-t="updateLater"></button>
+</div>
+<main>
+  <section id="blocks" class="panel">
+    <div id="slots" role="radiogroup"></div>
+    <p id="item"></p>
+    <button type="button" id="turn" data-t="turn"></button>
+  </section>
+  <section id="field">
+    <canvas id="plan" tabindex="0" role="application"></canvas>
+    <div id="layers" class="panel">
+      <button type="button" id="up">+</button>
+      <output id="layer"></output>
+      <button type="button" id="down">&minus;</button>
+    </div>
+    <div id="zoom" class="panel">
+      <button type="button" id="zoomIn">+</button>
+      <button type="button" id="zoomOut">&minus;</button>
+      <button type="button" id="fit" data-t="fit"></button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+  <section id="side" class="panel">
+    <div class="well"><canvas id="iso" role="img"></canvas></div>
+    <button type="button" id="spin" data-t="spin"></button>
+    <div id="info">
+      <h2 id="infoName"></h2>
+      <p id="infoText"></p>
+      <div id="edit" hidden>
+        <label id="levelRow"><span data-t="signal"></span><input type="range" id="level" min="0" max="15"><output id="levelNow"></output></label>
+        <label id="nameRow"><span data-t="name"></span><input type="text" id="name" maxlength="16" autocomplete="off"></label>
+        <label class="check"><input type="checkbox" id="track"><span data-t="track"></span></label>
+      </div>
+    </div>
+    <details><summary data-t="needed"></summary><ul id="needed"></ul></details>
+  </section>
+</main>
+<footer class="panel">
+  <div id="clock">
+    <button type="button" id="play" class="act"></button>
+    <button type="button" id="step" data-t="step"></button>
+    <label class="pick"><span data-t="speed"></span><select id="speed"></select></label>
+    <p id="tick"></p>
+    <button type="button" id="table" data-t="table"></button>
+  </div>
+  <div class="well"><canvas id="scope" role="img"></canvas></div>
+</footer>
+<div id="hint" hidden data-t="release"></div>
+<dialog id="saveBox" aria-labelledby="saveTitle">
+  <h2 id="saveTitle" data-t="saveTitle"></h2>
+  <button type="button" id="saveJson" class="act" data-t="saveJson"></button><p data-t="saveJsonText"></p>
+  <button type="button" id="saveSchem" class="act" data-t="saveSchem"></button><p data-t="saveSchemText"></p>
+  <form method="dialog"><button data-t="close"></button></form>
+</dialog>
+<dialog id="tableBox" aria-labelledby="tableTitle">
+  <h2 id="tableTitle" data-t="table"></h2>
+  <p id="tableText"></p>
+  <div class="scroll"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+  <form method="dialog"><button type="button" id="tableSave" class="act" data-t="tableSave"></button><button data-t="close"></button></form>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="help"></h2>
+  <h3 data-t="controlsTitle"></h3><ul id="controls"></ul>
+  <h3 data-t="limitsTitle"></h3><ul id="limits"></ul>
+  <h3 data-t="sourcesTitle"></h3><p data-t="sourcesText"></p><ul id="sources"></ul>
+  <h3 data-t="networkTitle"></h3><p id="network"></p>
+  <div id="updates">
+    <h3 data-t="updateTitle"></h3>
+    <label class="check"><input type="checkbox" id="updateAuto"><span data-t="updateAuto"></span></label>
+    <div class="row"><button type="button" id="updateCheck" data-t="updateCheck"></button><a id="updatePage" target="_blank" rel="noreferrer" data-t="updatePage"></a></div>
+    <p id="updateState" role="status"></p>
+  </div>
+  <label class="pick"><span data-t="theme"></span><select id="theme"></select></label>
+  <p class="small" data-t="mojang"></p>
+  <form method="dialog"><button class="act" data-t="close"></button></form>
+</dialog>
+<script src="tool.js"></script>
+<script src="kit-text.js"></script>
+<script src="kit.js"></script>
+<script src="engine.js"></script>
+<script src="format.js"></script>
+<script src="examples.js"></script>
+<script src="text.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
